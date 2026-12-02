@@ -82,7 +82,7 @@ html,body{height:100%}
 #perf .pg{margin-left:auto;overflow:hidden;text-overflow:ellipsis}#perf.mini .pd{display:none}
 
 body{margin:0;background:var(--bg);color:var(--tx);font:13px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-body{display:flex;flex-direction:column}#app{flex:1;min-height:0;height:auto;display:grid;grid-template-columns:190px minmax(0,1fr) 300px;grid-template-rows:auto minmax(0,1fr) auto}
+body{display:flex;flex-direction:column}#app{flex:1;min-height:0;height:auto;display:grid;grid-template-columns:240px minmax(0,1fr) 300px;grid-template-rows:auto minmax(0,1fr) auto}
 header,.bar{grid-column:1/4;background:var(--pn);display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 12px}
 header{border-bottom:1px solid var(--bd)}.bar{border-top:1px solid var(--bd)}
 h1{font-size:15px;margin:0 8px 0 0;font-weight:700}
@@ -161,7 +161,7 @@ body.dz #app{outline:3px dashed var(--ac);outline-offset:-6px}
 #xbar .xchips{display:flex;gap:3px;padding:3px;border-radius:12px;background:var(--st)}#xbar .xchips button{border:0;background:transparent;border-radius:9px;padding:7px 12px}#xbar .xchips button.on{background:var(--pn);box-shadow:0 1px 3px rgba(0,0,0,.2);font-weight:700;color:var(--tx)}
 #xbar .xstep{display:flex;flex-direction:column;gap:3px;min-width:0}#xbar .xstep b{font-size:15px}#xbar .xdots{display:flex;gap:5px}#xbar .xdots i{width:26px;height:5px;border-radius:3px;background:var(--bd)}#xbar .xdots i.on{background:var(--ac)}
 /* Guiado */
-#app.guiado{grid-template-columns:0 minmax(0,1fr) 320px}#app.guiado nav{display:none}#app.guiado main{grid-column:2;grid-row:2}#app.guiado aside,#app.guiado.gtri #tri,#app.guiado.gent #tri{grid-column:3;grid-row:2}
+#app.guiado{grid-template-columns:250px minmax(0,1fr) 320px}#app.guiado main{grid-column:2;grid-row:2}#app.guiado aside,#app.guiado.gtri #tri,#app.guiado.gent #tri{grid-column:3;grid-row:2}
 #app.guiado #xbar{display:flex}#app.guiado #selbar{display:none!important}
 #app.guiado #flt,#app.guiado #rmf,#app.guiado #gsz,#app.guiado .tools button[data-t]{display:none}
 #app.guiado #stg button{padding:9px 18px;font-size:14px}
@@ -212,21 +212,21 @@ body:not(.perfon) #perf{display:none}
 #tpop .adv{grid-column:1/3;border-top:1px solid var(--bd);padding-top:12px;display:flex;gap:18px;flex-wrap:wrap;align-items:center;color:var(--mu);font-size:13px}
 /* ===== layout padrão (estilo Lightroom) ===== */
 #app.lr{grid-template-columns:250px minmax(0,1fr) 310px;grid-template-rows:minmax(0,1fr)}
-#app.lr header,#app.lr .bar{display:none!important}
+#app.lr header,#app.rapida header,.bar{display:none!important}#app.rapida{grid-template-rows:minmax(0,1fr)}#app.rapida nav{grid-column:1;grid-row:1}#app.rapida main{grid-column:2;grid-row:1}#app.rapida aside{grid-column:3;grid-row:1}
 #app.lr nav{grid-column:1;grid-row:1;gap:2px;padding-top:4px}#app.lr main{grid-column:2;grid-row:1}#app.lr aside{grid-column:3;grid-row:1}
-#app.lr main:not(.grid) .tools{display:none}#app.lr .tools>button{display:none}
-#app.lr nav .hint{display:none}
-#app.lr nav>.xsec{order:0}#app.lr nav>#tree{order:1}#app.lr nav>.nt{order:2;margin-top:6px}#app.lr nav>#ximp{order:3}#app.lr nav>#xexp{order:4}
+.tools>button{display:none}main:not(.grid) #gsz{display:none}.tools .xoff{display:none}
+nav .hint{display:none}
+nav>.xsec{order:0}nav>#tree{order:1}nav>.nt{order:2;margin-top:6px}nav>#ximp{order:3}nav>#xexp{order:4}
 .xsec,#ximp,#xexp,#xfoot{display:none}
-#app.lr .xsec{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);padding:12px 12px 6px}
-#app.lr #ximp,#app.lr #xexp{display:flex;flex-direction:column;gap:6px;padding:0 10px 6px}
-#app.lr nav>.xsec.xs2{order:3;border-top:1px solid var(--bd);margin-top:10px}#app.lr nav>.xsec.xs3{order:4;border-top:1px solid var(--bd);margin-top:10px}
+nav .xsec{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);padding:12px 12px 6px}
+#ximp,#xexp{display:flex;flex-direction:column;gap:6px;padding:0 10px 6px}
+nav>.xsec.xs2{order:3;border-top:1px solid var(--bd);margin-top:10px}nav>.xsec.xs3{order:4;border-top:1px solid var(--bd);margin-top:10px}
 #ximp button{text-align:left;padding:8px 10px}
 #xexp .xr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
 #xexp .xr button{padding:0;border:0;aspect-ratio:1;border-radius:5px;overflow:hidden;background:var(--st)}#xexp .xr img{width:100%;height:100%;object-fit:cover;display:block}
 #xexp .xe{font-size:12px;color:var(--mu);line-height:1.4}
 #xexp .xbig{min-height:46px;font-size:15px;font-weight:700;border-radius:10px;margin-top:4px}
-#app.lr #xfoot{display:flex;align-items:center;gap:10px;padding:6px 10px;background:var(--pn);border-top:1px solid var(--bd);min-width:0}
+#app:not(.toque) #xfoot{display:flex;align-items:center;gap:10px;padding:6px 10px;background:var(--pn);border-top:1px solid var(--bd);min-width:0}
 #xfoot button{font-weight:600}#xfoot #xst{margin-left:auto;color:var(--mu);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 aside details.sec>.sb>p.hint:last-child,#cmo:empty{display:none}#cmd{min-height:0;height:64px}
 #pexp,#pimp{display:none}
@@ -1205,7 +1205,7 @@ const ch=(v,t,k)=>`<button data-xf="${v}" class="${fc==v?'on':''}">${t} <b>${k}<
 xb.innerHTML=`<span class="xn">${n} ${n==1?'selecionada':'selecionadas'}</span><button data-x="ok" class="xbig xok">✓ Aprovar<kbd>P</kbd></button><button data-x="no" class="xbig xno">✕ Recusar<kbd>X</kbd></button><span class="xsp"></span><span class="xchips" role="group" aria-label="Mostrar">${ch('','Todas',P.length)}${ch('green','Aprovadas',ap)}${ch('none','A revisar',rv)}${ch('red','Recusadas',rc)}</span><button data-x="medit" class="main xbig"${ap?'':' disabled'}>Editar aprovadas (${ap}) →</button>`}
 function jogo(){const xa=$('#xath');if(!xa)return;const m=new Map();let none=0;for(const p of P){if(p.del)continue;if(p.ath)m.set(p.ath,(m.get(p.ath)||0)+1);else none++}
 const fa=$('#fAth').value,L=[...m.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])),num=s=>{const d=String(s).match(/\d+/);return esc(d?d[0]:String(s).trim().charAt(0).toUpperCase()||'?')};
-let h=`<div class="xh">Atletas</div><button class="xa${fa==''?' on':''}" data-xa=""><span class="xnum">•</span>Todos<em>${cntP(()=>1)}</em></button>`;
+let h=`<div class="xh">Importação</div><button class="xa" data-x="ifi"><span class="xnum">＋</span>Importar fotos</button><button class="xa" data-x="ipa"><span class="xnum">＋</span>Importar pasta</button><div class="xh">Atletas</div><button class="xa${fa==''?' on':''}" data-xa=""><span class="xnum">•</span>Todos<em>${cntP(()=>1)}</em></button>`;
 h+=L.map(([a,k])=>`<button class="xa${fa==a?' on':''}" data-xa="${esc(a)}"><span class="xnum">${num(a)}</span>${esc(a)}<em>${k}</em></button>`).join('');
 if(L.length)h+=`<button class="xa${fa=='none'?' on':''}" data-xa="none"><span class="xnum">?</span>Sem atleta<em>${none}</em></button>`;
 if(fa&&fa!='none'){const k=m.get(fa)||0;h+=`<div class="xact"><button data-x="jauto" class="xbig">✦ Look automático nas ${k}</button><button data-x="jexp" class="main xbig">Entregar para ${esc(fa)}</button></div>`}
@@ -1225,7 +1225,7 @@ case 'ok':setMark('col','green');break;case 'no':setMark('col','red');break;
 case 'medit':setF('fCol','green');setStage('edi');break;
 case 'jauto':autoLook(visIx());break;case 'jexp':openExport('all');break;case 'jall':setF('fAth','');openExport('ath');break;
 case 'mais':{const c=$('#app').classList;c.toggle('maisaj');xrap.querySelector('[data-x=mais]').textContent=c.contains('maisaj')?'− Menos ajustes':'+ Mais ajustes (curvas, cores, recorte, texto)';break}
-case 'rall':$('#all').click();break;case 'trash':enterTrash();break;case 'rsel':$('#syncB').click();break}};
+case 'rall':$('#all').click();break;case 'trash':enterTrash();break;case 'ifi':$('#file').click();break;case 'ipa':$('#fdir').click();break;case 'rsel':$('#syncB').click();break}};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#xbar button,#xath button,#xrap button,#xprev,#xnext');if(!b)return;
 if(b.id=='xprev'||b.id=='xnext'){navPhoto(b.id=='xnext'?1:-1);return}
 if(b.dataset.xf!==undefined){setF('fCol',b.dataset.xf);return}if(b.dataset.xa!==undefined){setF('fAth',b.dataset.xa);if(!grid&&P.length)setStage('tri');return}
@@ -1276,12 +1276,13 @@ const ft=document.createElement('div');ft.id='xfoot';ft.innerHTML='<button id="x
 $('#xgrid').onclick=()=>{if(P.length)gridSet(!grid)};
 new MutationObserver(()=>{$('#xst').textContent=$('#st').textContent}).observe($('#st'),{childList:true,characterData:true,subtree:true});
 function footUI(){const g=$('#xgrid');g.innerHTML=grid?'▣ Ver a foto':'▦ Grade (G)';g.classList.toggle('main',!grid&&P.length>0);g.disabled=!P.length;const v=vis(),k=v.findIndex(x=>x[1]==cur);$('#xpos').textContent=P.length?(grid?`${v.length} foto(s)`:`Foto ${k+1} de ${v.length}`):'Importe fotos pelo painel da esquerda'}
-{const s0=strip;strip=function(){const r=s0.apply(this,arguments);footUI();expUI();return r}}
+function fltUI(){[['fCam',2],['fAth',2]].forEach(([id,min])=>{const s=$('#'+id),off=s.options.length<=min&&!s.value;s.classList.toggle('xoff',off);const l=s.previousElementSibling;if(l)l.classList.toggle('xoff',off)})}
+{const s0=strip;strip=function(){const r=s0.apply(this,arguments);footUI();expUI();fltUI();return r}}
 {const g0=gridSet;gridSet=function(){const r=g0.apply(this,arguments);footUI();return r}}
 // --- direita: abrir "Recorte" entra no modo de recorte ---
-$('#secCrop').addEventListener('toggle',e=>{if(!$('#app').classList.contains('lr')||cur<0)return;const o=e.target.open;if(o&&tab!='crop'){if(grid)gridSet(false);goTab('crop')}else if(!o&&tab=='crop')goTab('edit')});
+$('#secCrop').addEventListener('toggle',e=>{if(cur<0)return;const o=e.target.open;if(o&&tab!='crop'){if(grid)gridSet(false);goTab('crop')}else if(!o&&tab=='crop')goTab('edit')});
 // --- terminou de importar: abre na grade com os filtros ---
-{const i0=ingest;ingest=async function(){const n0=P.length,r=await i0.apply(this,arguments);if($('#app').classList.contains('lr')&&P.length>n0&&!grid)gridSet(true);return r}}
+{const i0=ingest;ingest=async function(){const n0=P.length,r=await i0.apply(this,arguments);if(P.length>n0&&!grid)gridSet(true);return r}}
 footUI();expUI();
 })();
 
@@ -1323,7 +1324,7 @@ if(document.querySelector('#exm.on,#dlg.on,#cpm.on,#delm.on'))return;if(!P.lengt
 // menu do botão direito
 {const c0=ctxShow;ctxShow=function(x,y,ix){c0(x,y,ix);const c=$('#ctx'),n=ix.length,add=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('role','menuitem');b.onclick=()=>{c.classList.remove('on');f()};c.appendChild(b)};
 if(TRASH){c.innerHTML='';add(n>1?`Restaurar ${n} fotos`:'Restaurar foto',()=>restoreIx(ix));add(n>1?`Excluir ${n} de vez…`:'Excluir de vez…',()=>purgeIx(ix))}
-else{c.appendChild(document.createElement('hr'));add(n>1?`Apagar ${n} fotos (Delete)`:'Apagar foto (Delete)',()=>trashIx(ix))}
+else{const fo=F.find(f=>f.id===curF&&!f.date);if(fo){c.appendChild(document.createElement('hr'));add(`Remover da pasta “${fo.name}”`,()=>$('#rmf').click())}c.appendChild(document.createElement('hr'));add(n>1?`Apagar ${n} fotos (Delete)`:'Apagar foto (Delete)',()=>trashIx(ix))}
 const w=c.offsetWidth,h=c.offsetHeight;c.style.left=Math.max(4,Math.min(x,innerWidth-w-4))+'px';c.style.top=Math.max(4,Math.min(y,innerHeight-h-4))+'px'}}
 // clicar numa pasta sai da Lixeira
 $('#tree').addEventListener('click',e=>{const r=e.target.closest('.fl');if(!r)return;if(r.classList.contains('trash')){enter()}else if(TRASH){leave()}},true);
