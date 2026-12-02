@@ -7,7 +7,7 @@ const xrap=document.createElement('div');xrap.id='xrap';
 xrap.innerHTML='<button data-x="mais">+ Mais ajustes (curvas, cores, recorte, texto)</button><div class="xh xap">4 · Aplicar</div><button data-x="rall" class="main xbig xap">Aplicar em todas as fotos</button><button data-x="rsel" class="xap">Aplicar nas selecionadas</button><p class="mu hint xap" style="padding:0">Dica: Ctrl+clique (⌘ no Mac) nas miniaturas para selecionar várias.</p>';
 document.querySelector('aside').appendChild(xrap);
 function guiado(xb){const st=!P.length?0:(grid&&stg=='ent')?3:grid?1:2;
-const T=[['Traga as fotos do jogo','Importe as fotos ou a pasta inteira. Pode arrastar para cá também.'],['Escolha as melhores','Dê estrelas (teclas 1–5) ou uma cor. Use ← → para passar as fotos.'],['Edite','Escolha um look à direita ou use o Look automático. Ajuste só se quiser.'],['Entregue','Exporte as fotos escolhidas para uma pasta do computador.']];
+const T=[['Traga as fotos do jogo','Importe as fotos ou a pasta inteira. Pode arrastar para cá também.'],['Escolha as melhores','Dê estrelas (teclas 1–5) ou uma cor. Use ← → para passar as fotos.'],['Edite','Escolha um preset à direita. Ajuste só se quiser.'],['Entregue','Exporte as fotos escolhidas para uma pasta do computador.']];
 const dots=[0,1,2,3].map(i=>`<i class="${i<=st?'on':''}"></i>`).join('');
 let b='';if(st==0)b='<button data-x="imp" class="main xbig">Importar fotos</button><button data-x="impd" class="xbig">Importar pasta</button>';
 else if(st==1)b='<button data-x="g2" class="main xbig">Próximo: Editar →</button>';
