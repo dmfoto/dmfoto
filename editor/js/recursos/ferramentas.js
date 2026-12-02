@@ -41,9 +41,14 @@ else if(pg.classList.contains('on')&&!pg.classList.contains('done')){pg.classLis
 {const t0=touch;touch=function(ix){const r=t0.apply(this,arguments);if(ix&&ix.length)markTh(ix.slice(),350);return r}}
 {const u0=undo;undo=function(redo){const A=redo?RD:U,e=A[A.length-1],ix=e?e.map(x=>x[0]):[];const r=u0.apply(this,arguments);if(ix.length)markTh(ix,0);return r}}
 
-// roda do mouse em cima das miniaturas: passa para a próxima foto ou volta
-document.querySelector('#strip').addEventListener('wheel',e=>{if(grid||!P.length||e.ctrlKey)return;const d=Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX;if(Math.abs(d)<4)return;e.preventDefault();
-const n=performance.now();if(n-(window.__whT||0)<90)return;window.__whT=n;navPhoto(d>0?1:-1)},{passive:false});
+// roda do mouse passa as fotos: sempre em cima das miniaturas; e, depois de clicar numa miniatura, com o mouse em qualquer lugar
+// (até clicar em outra coisa, como um ajuste ou a própria foto)
+{let thMode=false;
+addEventListener('pointerdown',e=>{thMode=!!(e.target.closest&&e.target.closest('#strip .th'))&&!grid},true);
+addEventListener('wheel',e=>{if(grid||!P.length||e.ctrlKey||zoom)return;const onStrip=!!(e.target.closest&&e.target.closest('#strip'));if(!onStrip&&!thMode)return;
+if(document.querySelector('#exm.on,#dlg.on,#cpm.on,#delm.on,#lkv.on,#cmpv.on,#subm.on'))return;
+const d=Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX;if(Math.abs(d)<4)return;e.preventDefault();e.stopPropagation();
+const n=performance.now();if(n-(window.__whT||0)<90)return;window.__whT=n;navPhoto(d>0?1:-1)},{passive:false,capture:true})}
 // ao abrir o programa (biblioteca restaurada) ou importar, a miniatura de cada foto editada é redesenhada com a edição
 {const ed=p=>{if(p.look)return true;for(const k in p.s)if(p.s[k]&&!(k in DEF&&DEF[k]===p.s[k]))return true;const r=p.r;if(r&&(r.x||r.y||r.w<1||r.h<1)||p.rot)return true;try{return JSON.stringify(p.cv)!==JSON.stringify(newCv())}catch(_){return false}};
 const s0=strip;strip=function(){const r=s0.apply(this,arguments);const q=[];P.forEach((p,i)=>{if(p&&p.tc&&!p._thE){p._thE=1;if(ed(p))q.push(i)}});if(q.length)markTh(q,150);return r}}
