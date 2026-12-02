@@ -31,7 +31,7 @@ if(k=='z'||k=='Z'){e.preventDefault();zoom100()}else if(k=='\\'){e.preventDefaul
 {const s0=sel;sel=async function(){if(window.__antes)antes(false);if(pick)setPick(false);return s0.apply(this,arguments)}}
 // aviso de progresso (importar, exportar, restaurar) e de conclusão
 const pg=document.createElement('div');pg.id='xprog';pg.setAttribute('role','status');pg.innerHTML='<span id="xpt"></span><div class="bar2"><i></i></div>';document.body.appendChild(pg);
-let hide=null;new MutationObserver(()=>{const t=$('#st').textContent||'',m=t.match(/(\d+)\s*\/\s*(\d+)/),busy=/(Exportando|Importando|Restaurando|Analisando|Abrindo|Lendo)/i.test(t);
+let hide=null;new MutationObserver(()=>{const t=$('#st').textContent||'',m=t.match(/(\d+)\s*\/\s*(\d+)/),busy=/(Exportando|Importando|Restaurando|Analisando|Abrindo|Lendo|Procurando)/i.test(t);
 if(m&&busy){clearTimeout(hide);pg.classList.add('on');pg.classList.remove('done');$('#xpt').textContent=t;pg.querySelector('i').style.width=Math.min(100,100*m[1]/Math.max(1,m[2]))+'%'}
 else if(pg.classList.contains('on')&&!pg.classList.contains('done')){pg.classList.add('done');$('#xpt').textContent='✓ '+t;clearTimeout(hide);hide=setTimeout(()=>pg.classList.remove('on'),4000)}}).observe($('#st'),{childList:true,characterData:true,subtree:true});
 })();

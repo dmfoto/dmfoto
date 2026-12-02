@@ -301,3 +301,5 @@ body.blurrev #xbl{display:flex}#xbl b{font-size:15px}#xbl .mu{font-size:12px}#xb
 /* filmstrip no padrão do Lightroom: todas as miniaturas do mesmo tamanho (quadradas), a foto inteira dentro, sem cortar */
 main:not(.grid) .th{width:auto;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.06);border-radius:3px}
 main:not(.grid) .th img{width:auto;height:auto;max-width:calc(100% - 8px);max-height:calc(100% - 8px);object-fit:contain;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+
+#xprog #xpstop{align-self:flex-end;padding:4px 14px;font-size:12px}#xprog.done #xpstop{display:none}

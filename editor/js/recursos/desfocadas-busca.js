@@ -27,9 +27,13 @@ if(face){const fs=face.r.s;if(fs<62*k||fs<best*.45*k){bad=true;kind=fs<best*.45?
 else{if(best<80*k){bad=true;kind=ban>=1.6?'tremida':'desfocada'}p.fsh=null}
 p.fchk=1;p.fb=bad?1:0;p.fk=kind;p.fbest=Math.round(best)}
 let busy=false,stop=false;
+// tempo que falta, pela média das fotos já verificadas
+function eta(ms,i,n){if(i<3)return 'calculando o tempo…';const s=Math.round(ms/i*(n-i)/1000);return s<60?`falta${s>1?'m':''} ~${Math.max(1,s)} s`:`faltam ~${Math.round(s/60)} min`}
+// botão Parar dentro da barra de progresso
+const pb=document.createElement('button');pb.id='xpstop';pb.textContent='Parar';pb.hidden=true;pb.onclick=()=>{stop=true};{const g=$('#xprog');if(g)g.appendChild(pb)}
 async function scan(){if(busy)return;const L=P.filter(p=>!p.del&&!p.fchk);if(!L.length)return;busy=true;const fa=await loadFA();if(!fa)say('Detector de rostos indisponível; usando só a nitidez geral da foto.');
-stop=false;fb.textContent='■ Parar busca';const t0=performance.now();for(let i=0;i<L.length;i++){if(stop){say('Busca parada. As fotos já verificadas ficam guardadas.');break}say(`Procurando desfocadas ${i+1}/${L.length}… (clique em Parar busca para interromper)`);try{await check(L[i],fa)}catch(_){L[i].fchk=1;L[i].fb=0}await new Promise(r=>setTimeout(r,40))}
-busy=false;LIB.saveMeta();const n=P.filter(p=>!p.del&&p.fb&&!p.keep).length;window.__lastScanMs=Math.round(performance.now()-t0);strip();say(n?`${n} foto(s) desfocada(s), tremida(s) ou com foco fora da pessoa.`:'Nenhuma foto desfocada encontrada. ✓')}
+stop=false;pb.hidden=false;fb.textContent='■ Parar busca';const t0=performance.now();for(let i=0;i<L.length;i++){if(stop){say('Busca parada. As fotos já verificadas ficam guardadas.');break}say(`Procurando desfocadas ${i+1}/${L.length} · ${eta(performance.now()-t0,i,L.length)}`);try{await check(L[i],fa)}catch(_){L[i].fchk=1;L[i].fb=0}await new Promise(r=>setTimeout(r,40))}
+busy=false;pb.hidden=true;LIB.saveMeta();const n=P.filter(p=>!p.del&&p.fb&&!p.keep).length;window.__lastScanMs=Math.round(performance.now()-t0);strip();say(n?`${n} foto(s) desfocada(s), tremida(s) ou com foco fora da pessoa.`:'Nenhuma foto desfocada encontrada. ✓')}
 window.scanFocus=scan;
 // o botão "Desfocadas" procura primeiro nas fotos ainda não verificadas
 fb.addEventListener('click',async e=>{if(busy){e.stopImmediatePropagation();e.preventDefault();stop=true;return}if(!P.some(p=>!p.del&&!p.fchk))return;e.stopImmediatePropagation();e.preventDefault();await scan();if(!stop)fb.click();else strip()},true);
