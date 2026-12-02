@@ -11,7 +11,7 @@ const T=[['Traga as fotos do jogo','Importe as fotos ou a pasta inteira. Pode ar
 const dots=[0,1,2,3].map(i=>`<i class="${i<=st?'on':''}"></i>`).join('');
 let b='';if(st==0)b='<button data-x="imp" class="main xbig">Importar fotos</button><button data-x="impd" class="xbig">Importar pasta</button>';
 else if(st==1)b='<button data-x="g2" class="main xbig">Próximo: Editar →</button>';
-else if(st==2)b='<button data-x="g1" class="xbig">← Voltar</button><button data-x="gauto" class="xbig">✦ Look automático em todas</button><button data-x="g3" class="main xbig">Próximo: Entregar →</button>';
+else if(st==2)b='<button data-x="g1" class="xbig">← Voltar</button><button data-x="g3" class="main xbig">Próximo: Entregar →</button>';
 else b='<button data-x="g2" class="xbig">← Voltar</button><button data-x="gexp" class="main xbig">Exportar fotos…</button>';
 xb.innerHTML=`<div class="xstep"><div class="xdots">${dots}</div><b>Passo ${st+1} de 4 · ${T[st][0]}</b><span class="mu">${T[st][1]}</span></div><span class="xsp"></span>${b}`}
 function mesa(xb){const n=sl.size||(cur>=0?1:0),ap=cntP(p=>p.col=='green'),rc=cntP(p=>p.col=='red'),rv=cntP(p=>!p.col),fc=$('#fCol').value;
@@ -22,7 +22,7 @@ const fa=$('#fAth').value,L=[...m.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeC
 let h=`<div class="xh">Importação</div><button class="xa" data-x="ifi"><span class="xnum">＋</span>Importar fotos</button><button class="xa" data-x="ipa"><span class="xnum">＋</span>Importar pasta</button><div class="xh">Atletas</div><button class="xa${fa==''?' on':''}" data-xa=""><span class="xnum">•</span>Todos<em>${cntP(()=>1)}</em></button>`;
 h+=L.map(([a,k])=>`<button class="xa${fa==a?' on':''}" data-xa="${esc(a)}"><span class="xnum">${num(a)}</span>${esc(a)}<em>${k}</em></button>`).join('');
 if(L.length)h+=`<button class="xa${fa=='none'?' on':''}" data-xa="none"><span class="xnum">?</span>Sem atleta<em>${none}</em></button>`;
-if(fa&&fa!='none'){const k=m.get(fa)||0;h+=`<div class="xact"><button data-x="jauto" class="xbig">✦ Look automático nas ${k}</button><button data-x="jexp" class="main xbig">Entregar para ${esc(fa)}</button></div>`}
+if(fa&&fa!='none'){const k=m.get(fa)||0;h+=`<div class="xact"><button data-x="jexp" class="main xbig">Entregar para ${esc(fa)}</button></div>`}
 else if(L.length)h+=`<div class="xact"><button data-x="jall" class="main xbig">Entregar para todos (pasta por atleta)</button></div>`;
 {const k=P.filter(p=>p.del).length;h+=`<button class="xa" data-x="trash" style="margin-top:8px"><span class="xnum">🗑</span>Lixeira<em>${k}</em></button>`}
 h+=`<p class="xtip">${L.length?'Clique num atleta para ver só as fotos dele.':'Nenhum atleta marcado ainda.'} Para marcar: selecione as fotos na grade e digite o nome ou número no painel da direita.</p>`;

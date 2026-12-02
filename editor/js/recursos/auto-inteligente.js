@@ -22,7 +22,7 @@ function solve(p,s,k,a,b,f,tg,up,it){it=it||7;for(let i=0;i<it;i++){const m=(a+b
 const keyOf=m=>m.key;
 // exposição certa para o assunto; protege os realces depois
 function fixExp(p,s,tg){solve(p,s,'exp',-2,2,keyOf,tg||TK,true,8);
-let m=meas(p,s);if(m.clip>.006){const h0=s.hi||0;solve(p,s,'hi',-1,h0,x=>x.clip,.004,true,6)}return s}
+let m=meas(p,s);if(m.clip>.006){const h0=s.hi||0;if(h0>-.3)solve(p,s,'hi',-.3,h0,x=>x.clip,.004,true,5)}return s}
 function best(p){const t=stats(p),s={...DEF};
 // balanço de branco suave (cinza médio da foto)
 const tp=t&&t.m>=50?clamp((t.B-t.R)/(.25*(t.B+t.R))*.7,-.6,.6):0;s.temp=R2(Math.abs(tp)<.12?0:clamp(tp*.25,-.08,.08));
@@ -43,16 +43,13 @@ m=meas(p,s);const sp=m.pct(.95)-m.pct(.05);if(sp<.58)solve(p,s,'con',0,.3,x=>x.p
 let m=meas(p,s);const ST=clamp(m.sat*1.35,m.sat+.04,.34);if(m.sat<ST){solve(p,s,'vib',0,.5,x=>x.sat,ST,true,6);m=meas(p,s);if(m.sat<ST-.02)solve(p,s,'sat',0,.12,x=>x.sat,ST,true,5)}
 for(const k in s)if(typeof s[k]=='number'&&k!='exp')s[k]=R2(clamp(s[k],-1,1));
 return s}
-// substitui o automático antigo
-const old=autoSettings;
-autoSettings=function(p){try{if(ready(p)){const s=best(p),o={};for(const k in s)if(k in DEF&&s[k]!==0)o[k]=s[k];return o}}catch(e){console.warn('auto',e)}return old.apply(this,arguments)};
+// TRATAMENTO AUTOMÁTICO DESLIGADO (a pedido): o look Automático saiu do programa até ficar bom.
+// best() continua aqui para quando for refeito; o modo cena usa o autoSettings antigo do nucleo.js.
 // exposição automática (botão Nivelar e texto): mede a foto com os ajustes que ela já tem e acerta só a exposição (e os realces, se estourar)
 const av=autoVal;
 autoVal=function(p,k){if(k!='exp')return av.apply(this,arguments);try{if(ready(p)){const s={...DEF,...p.s};fixExp(p,s,window.__expTarget||TK);p.s.hi=s.hi;return s.exp}}catch(e){console.warn('auto',e)}return av.apply(this,arguments)};
-// várias fotos: faz aos poucos para não travar a tela, mostrando o andamento
-autoLook=function(ix){ix=ix.filter(i=>P[i]);if(!ix.length)return;touch(ix,1);const st=$('#st');let j=0;
-const step=()=>{const t0=performance.now();while(j<ix.length&&performance.now()-t0<60){const p=P[ix[j++]];p.s={...DEF,...autoSettings(p)};p.look='Automático';p._ld=null}
-if(ix.length>1)st.textContent=`Automático: analisando foto ${j} de ${ix.length}…`;if(ix.includes(cur)){sync();draw()}
-if(j<ix.length)setTimeout(step,0);else{markTh(ix);st.textContent='Automático aplicado em '+ix.length+' foto(s): cada foto foi analisada (exposição do assunto, realces, sombras, pretos, contraste e cores). Ctrl+Z desfaz.'}};step()};
+autoLook=function(){$('#st').textContent='O tratamento automático está desligado. Use um dos presets.'};
+{const r0=renderLooks;renderLooks=function(){const r=r0.apply(this,arguments);document.querySelectorAll('#looks [data-l="Automático"]').forEach(b=>b.remove());return r};try{renderLooks()}catch(_){}}
+{const b=$('#sbauto');if(b)b.remove()}
 window.autoMeas=(p,s)=>ready(p)?meas(p,s||p.s):null;
 })();

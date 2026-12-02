@@ -5,7 +5,6 @@ const gv=document.createElement('div');gv.id='lkv';gv.setAttribute('role','dialo
 const ask=document.createElement('div');ask.id='lka';document.body.appendChild(ask);
 let gR=null,L=[],pick=-1;
 function looksFor(p){const out=[{n:'Como está agora',k:'now',s:{...p.s},cv:p.cv},{n:'Original (sem edição)',k:'orig',s:{...DEF},cv:newCv()}];
-try{out.push({n:'✨ Automático',k:'auto',s:{...DEF,...autoSettings(p)},cv:p.cv})}catch(_){}
 Object.keys(LOOKS).forEach(n=>out.push({n,k:'L',s:{...DEF,...LOOKS[n]},cv:p.cv}));
 Object.keys(UL).forEach(n=>out.push({n,k:'U',s:{...DEF,...UL[n].s},cv:UL[n].cv,mine:1}));return out}
 function open(first){const p=P[cur];if(!p||!pc){say('Abra uma foto para comparar os looks.');return}L=looksFor(p);pick=Math.max(0,L.findIndex(x=>x.n==first||x.n=='✨ '+first));
