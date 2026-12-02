@@ -141,7 +141,7 @@ kbd{font-family:inherit;font-size:.8em;border:1px solid var(--bd);background:var
   else if (isSafari && isMac) st.textContent = 'No Safari: menu Arquivo → Adicionar ao Dock.';
   else if (isFirefox) st.textContent = 'O Firefox não instala programas. Abra esta página no Chrome, Edge ou Safari.';
 
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(function(){});
 
   window.addEventListener('beforeinstallprompt', function(e){
     e.preventDefault(); ev = e; btn.hidden = false; st.textContent = '';

@@ -456,7 +456,7 @@ LIB.init();
 (function(){if(!/^https?:$/.test(location.protocol))return;
 const h=document.head,add=(t,a)=>{const e=document.createElement(t);for(const k in a)e.setAttribute(k,a[k]);h.appendChild(e)};
 add('link',{rel:'manifest',href:'manifest.webmanifest'});add('link',{rel:'icon',href:'icons/icon-192.png'});add('link',{rel:'apple-touch-icon',href:'icons/icon-192.png'});add('meta',{name:'theme-color',content:'#18181b'});
-if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(g=>{const up=()=>g.update().catch(()=>{});setInterval(up,30*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)up()})}).catch(()=>{});
 let ev=null;const b=document.createElement('button');b.id='instB';b.textContent='Instalar programa';b.style.cssText='display:none;font-size:11px;padding:1px 10px;margin-left:8px';b.title='Instala o DM Editor como programa, com ícone próprio e janela própria';
 const pf=document.getElementById('perf');if(pf)pf.insertBefore(b,pf.firstChild.nextSibling);
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;if(!matchMedia('(display-mode: standalone)').matches)b.style.display=''});
