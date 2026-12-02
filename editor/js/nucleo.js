@@ -15,14 +15,16 @@ const TIERS=[{n:'Economia',px:1280,c:2,x:1},{n:'Equilibrado',px:2048,c:4,x:2},{n
 const VS=`#version 300 es
 out vec2 v;void main(){vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));v=p;gl_Position=vec4(p*2.-1.,0,1);}`;
 const FS=`#version 300 es
-precision highp float;in vec2 v;out vec4 o;uniform sampler2D uT,uL;uniform vec4 uRect;uniform float uAsp,uRot,uMx,uBase,uClip;
+precision highp float;in vec2 v;out vec4 o;uniform sampler2D uT,uL;uniform vec4 uRect;uniform float uAsp,uRot,uMx,uBase,uClip,uMip;
 ${Object.keys(DEF).map(k=>`uniform float u_${k};`).join('')}
-vec3 S(vec2 p){return texture(uT,p).rgb;}
+vec3 S(vec2 p){return textureLod(uT,p,0.).rgb;}
+// média de uma região grande (para as Sombras decidirem quanto clarear, como o Lightroom): usa as versões reduzidas da foto
+vec3 SB(vec2 p,float lv){return textureLod(uT,p,lv).rgb;}
 float L(vec3 c){return dot(c,vec3(.2126,.7152,.0722));}
 // Sombras: quanto clarear cada nível de escuro (medido no Lightroom, Sombras +100)
 // Pretos: age só no fundo da escala, sem levantar o preto puro (é isso que acinzentava)
 float blD(float x){return .12*(1.-exp(-pow(max(x,0.)/.03,1.4)))*(1.-smoothstep(.06,.3,x));}
-float shD(float x){return .225*(1.-exp(-pow(max(x,0.)/.05,1.3)))*(1.-smoothstep(.33,.78,x));}
+float shD(float x){return .23*(1.-exp(-pow(max(x,0.)/.05,1.3)))*(1.-smoothstep(.25,.68,x));}
 vec3 rgb2hsv(vec3 c){vec4 K=vec4(0.,-1./3.,2./3.,-1.);vec4 p=mix(vec4(c.bg,K.wz),vec4(c.gb,K.xy),step(c.b,c.g));vec4 q=mix(vec4(p.xyw,c.r),vec4(c.r,p.yzx),step(p.x,c.r));float d=q.x-min(q.w,q.y),e=1e-10;return vec3(abs(q.z+(q.w-q.y)/(6.*d+e)),d/(q.x+e),q.x);}
 vec3 hsv2rgb(vec3 c){vec3 p=abs(fract(c.xxx+vec3(1.,2./3.,1./3.))*6.-3.);return c.z*mix(vec3(1.),clamp(p-1.,0.,1.),c.y);}
 void main(){
@@ -42,7 +44,9 @@ c=pow(max(c,0.),vec3(2.2));c*=exp2(u_exp);
 c*=vec3(1.+.25*u_temp,1.-.2*u_tint,1.-.25*u_temp);
 c=pow(max(c,0.),vec3(.4545));
 float l=L(c);
-{float dl=0.;if(u_sh>0.||u_bl>0.){vec3 ac=S(uv);for(int i=0;i<24;i++){float fi=float(i)+.5,rr=sqrt(fi/24.)*.0068,th=fi*2.39996;ac+=S(uv+vec2(cos(th)*rr,sin(th)*rr*uAsp));}ac=pow(max(ac/25.,0.),vec3(2.2))*exp2(u_exp);ac*=vec3(1.+.25*u_temp,1.-.2*u_tint,1.-.25*u_temp);float lb=clamp(L(pow(max(ac,0.),vec3(.4545))),0.,1.);float D=max(u_sh,0.)*shD(lb),Bk=max(u_bl,0.)*blD(lb),G=(lb+D+Bk)/max(lb,.01);// o detalhe por cima é limitado: sem isso, bordas fortes (braço contra fundo escuro) ganhavam um contorno claro
+{float dl=0.;if(u_sh>0.||u_bl>0.){vec3 ac=S(uv);for(int i=0;i<24;i++){float fi=float(i)+.5,rr=sqrt(fi/24.)*.0068,th=fi*2.39996;ac+=S(uv+vec2(cos(th)*rr,sin(th)*rr*uAsp));}ac=pow(max(ac/25.,0.),vec3(2.2))*exp2(u_exp);ac*=vec3(1.+.25*u_temp,1.-.2*u_tint,1.-.25*u_temp);float lb=clamp(L(pow(max(ac,0.),vec3(.4545))),0.,1.);
+if(uMip>.5){vec2 ts=vec2(textureSize(uT,0));float sg=.009*ts.x,lv=max(0.,log2(sg*.7));vec3 bg=vec3(0.);for(int i=0;i<12;i++){float fi=float(i)+.5,rr=sqrt(fi/12.)*.018,th=fi*2.39996;bg+=SB(uv+vec2(cos(th)*rr,sin(th)*rr*uAsp),lv);}
+bg=pow(max(bg/12.,0.),vec3(2.2))*exp2(u_exp);bg*=vec3(1.+.25*u_temp,1.-.2*u_tint,1.-.25*u_temp);float lg=clamp(L(pow(max(bg,0.),vec3(.4545))),0.,1.),wg=exp(-pow((lg-lb)/.15,2.));lb=mix(lb,lg,wg);}float D=max(u_sh,0.)*shD(lb),Bk=max(u_bl,0.)*blD(lb),G=(lb+D+Bk)/max(lb,.01);// o detalhe por cima é limitado: sem isso, bordas fortes (braço contra fundo escuro) ganhavam um contorno claro
 dl=D*(1.-smoothstep(.33,.78,l))+Bk*(1.-smoothstep(.08,.4,l))+clamp((l-lb)*(pow(G,.95)-1.),-.05,.05)*(1.-smoothstep(.3,.6,l));}if(u_sh<0.){float D=shD(l);dl+=u_sh*.8*D*l/(l+D+.001);}if(u_bl<0.){float B=blD(l)*1.1;dl+=u_bl*B*l/(l+B+.001);}float l2=clamp(l+dl,0.,1.),r=l2/max(l,.01),k=mix(.84,.7,smoothstep(.04,.2,l))*(1.-smoothstep(.35,.55,l));c=vec3(l2)+(c-vec3(l))*clamp(1.+(r-1.)*k,.5,3.2);}
 {float dh=u_hi*.3*smoothstep(.3,.95,l)+u_wh*.2*smoothstep(.65,1.,l);float l2=clamp(l+dh,0.,1.);if(dh<0.)c*=l2/max(l,.001);else c+=dh*(1.-.5*(1.-l))*c/max(l,.05);}
 c=(c-.5)*(1.+u_con*.8)+.5;
@@ -64,11 +68,12 @@ g.bindTexture(g.TEXTURE_2D,g.createTexture());
 [[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR],[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE]].forEach(([a,b])=>g.texParameteri(g.TEXTURE_2D,a,b));
 g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,true);g.activeTexture(g.TEXTURE1);g.bindTexture(g.TEXTURE_2D,g.createTexture());[g.TEXTURE_MIN_FILTER,g.TEXTURE_MAG_FILTER].forEach(a=>g.texParameteri(g.TEXTURE_2D,a,g.LINEAR));[g.TEXTURE_WRAP_S,g.TEXTURE_WRAP_T].forEach(a=>g.texParameteri(g.TEXTURE_2D,a,g.CLAMP_TO_EDGE));g.activeTexture(g.TEXTURE0)}
 loc(n){return this.u[n]??=this.g.getUniformLocation(this.p,n)}
-tex(src,w,h){this.base=0;const g=this.g;g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,src);this.asp=w/h}
-texF(a,w,h){this.base=1;const g=this.g;g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,false);g.texImage2D(g.TEXTURE_2D,0,g.RGBA16F,w,h,0,g.RGBA,g.HALF_FLOAT,a);g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,true);this.asp=w/h}
+tex(src,w,h){this.base=0;const g=this.g;g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,src);this.asp=w/h;this.mips()}
+mips(){const g=this.g;let ok=false;try{g.getError();g.generateMipmap(g.TEXTURE_2D);ok=g.getError()===0}catch(_){ok=false}this.mip=ok;g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,ok?g.LINEAR_MIPMAP_LINEAR:g.LINEAR)}
+texF(a,w,h){this.base=1;const g=this.g;g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,false);g.texImage2D(g.TEXTURE_2D,0,g.RGBA16F,w,h,0,g.RGBA,g.HALF_FLOAT,a);g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,true);this.asp=w/h;this.mips()}
 draw(s,r,w,h,d,rot){const g=this.g;if(this.cv.width!=w)this.cv.width=w;if(this.cv.height!=h)this.cv.height=h;g.viewport(0,0,w,h);
 g.uniform1i(this.loc('uT'),0);g.uniform1i(this.loc('uL'),1);if(d){g.activeTexture(g.TEXTURE1);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,256,1,0,g.RGBA,g.UNSIGNED_BYTE,d);g.activeTexture(g.TEXTURE0)}g.uniform4f(this.loc('uRect'),r.x,1-r.y-r.h,r.w,r.h);g.uniform1f(this.loc('uAsp'),this.asp);g.uniform1f(this.loc('uRot'),(rot||0)*Math.PI/180);
-for(const k in DEF)g.uniform1f(this.loc('u_'+k),s[k]||0);g.uniform1f(this.loc('uMx'),MXK.some(k=>s[k])?1:0);g.uniform1f(this.loc('uBase'),this.base?1:0);g.drawArrays(g.TRIANGLES,0,3)}}
+for(const k in DEF)g.uniform1f(this.loc('u_'+k),s[k]||0);g.uniform1f(this.loc('uMx'),MXK.some(k=>s[k])?1:0);g.uniform1f(this.loc('uBase'),this.base?1:0);this.g.uniform1f(this.loc('uMip'),this.mip?1:0);g.drawArrays(g.TRIANGLES,0,3)}}
 
 let TRASH=false,stg='edi',triU={i:-1,u:''},autoTri=false,grid=false,P=[],cur=-1,filt='all',fcam='',frate='',fcol='',fath='',thr=100,tier=0,pr,pw=1,ph=1,raf=0,dirH=null,exR=null,F=[],curF='all',tab='edit',zoom=false,vw=1,vh=1,zw=1,zh=1,pc=null,fid=0,sl=new Set(),chn='m';
 const cl=(v,a,b)=>Math.min(b,Math.max(a,v));
