@@ -1,7 +1,7 @@
 // DM Editor: funciona sem internet e se atualiza sozinho.
 // A tela principal vem sempre da internet quando houver conexão (a cópia guardada é só para quando estiver offline).
 // Ao publicar uma versão nova, troque o V abaixo.
-const V='dm-editor-v17',ARQ=['./','./index.html','./baixar.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png'];
+const V='dm-editor-v18',ARQ=['./','./index.html','./baixar.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png'];
 // cache:'reload' ignora a cópia do navegador e baixa os arquivos de novo do site
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>Promise.all(ARQ.map(u=>c.add(new Request(u,{cache:'reload'})).catch(()=>{})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil((async()=>{
@@ -16,4 +16,5 @@ self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;c
   if(page){// internet primeiro; sem internet, usa a cópia guardada
     e.respondWith(fetch(u.href,{cache:'no-cache',credentials:'same-origin'}).then(res=>{if(res.ok){const cp=res.clone();caches.open(V).then(c=>c.put(u.pathname,cp)).catch(()=>{})}return res})
       .catch(()=>caches.match(u.pathname).then(m=>m||caches.match(r,{ignoreSearch:true})).then(m=>m||caches.match('./index.html'))));return}
-  e.respondWith(caches.match(r,{ignoreSearch:true}).then(m=>m||fetch(r)))});
+  // outros arquivos (ícones, detector de rostos): usa o guardado; se não tiver, baixa e guarda para funcionar sem internet
+  e.respondWith(caches.match(r,{ignoreSearch:true}).then(m=>m||fetch(r).then(res=>{if(res.ok&&res.type==='basic'){const cp=res.clone();caches.open(V).then(c=>c.put(r,cp)).catch(()=>{})}return res})))});
