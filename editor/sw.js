@@ -1,7 +1,7 @@
 // DM Editor: funciona sem internet e se atualiza sozinho.
 // A tela principal vem sempre da internet quando houver conexão (a cópia guardada é só para quando estiver offline).
 // Ao publicar uma versão nova, troque o V abaixo.
-const V='dm-editor-v40',ARQ=['./','./index.html','./baixar.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png',
+const V='dm-editor-v41',ARQ=['./','./index.html','./baixar.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png',
   './css/editor.css','./js/dados-raw.js','./js/nucleo.js','./js/recursos/layouts.js','./js/recursos/topo-layout.js','./js/recursos/lixeira.js','./js/recursos/ferramentas.js','./js/recursos/rajadas-comparar-exportar.js','./js/recursos/galeria-looks.js','./js/recursos/desfocadas-revisao.js','./js/recursos/desfocadas-busca.js','./js/recursos/tour.js','./js/recursos/arquivos.js','./js/recursos/exportar-lote.js','./js/recursos/comandos-texto.js','./js/recursos/auto-inteligente.js'];
 // cache:'reload' ignora a cópia do navegador e baixa os arquivos de novo do site
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>Promise.all(ARQ.map(u=>c.add(new Request(u,{cache:'reload'})).catch(()=>{})))).then(()=>self.skipWaiting()))});

@@ -49,9 +49,12 @@ if(uMip>.5){vec2 ts=vec2(textureSize(uT,0));float sg=.009*ts.x,lv=max(0.,log2(sg
 bg=pow(max(bg/12.,0.),vec3(2.2))*exp2(u_exp);bg*=vec3(1.+.25*u_temp,1.-.2*u_tint,1.-.25*u_temp);float lg=clamp(L(pow(max(bg,0.),vec3(.4545))),0.,1.),wg=exp(-pow((lg-lb)/.15,2.));lb=mix(lb,lg,wg);}float D=max(u_sh,0.)*shD(lb),Bk=max(u_bl,0.)*blD(lb),G=(lb+D+Bk)/max(lb,.01);// o detalhe por cima é limitado: sem isso, bordas fortes (braço contra fundo escuro) ganhavam um contorno claro
 dl=D*(1.-smoothstep(.33,.78,l))+Bk*(1.-smoothstep(.08,.4,l))+clamp((l-lb)*(pow(G,.95)-1.),-.05,.05)*(1.-smoothstep(.3,.6,l));}if(u_sh<0.){float D=shD(l);dl+=u_sh*.8*D*l/(l+D+.001);}if(u_bl<0.){float B=blD(l)*1.1;dl+=u_bl*B*l/(l+B+.001);}float l2=clamp(l+dl,0.,1.),r=l2/max(l,.01),k=mix(.84,.7,smoothstep(.04,.2,l))*(1.-smoothstep(.35,.55,l));c=vec3(l2)+(c-vec3(l))*clamp(1.+(r-1.)*k,.5,3.2);}
 {float dh=u_hi*.3*smoothstep(.3,.95,l)+u_wh*.2*smoothstep(.65,1.,l);float l2=clamp(l+dh,0.,1.);if(dh<0.)c*=l2/max(l,.001);else c+=dh*(1.-.5*(1.-l))*c/max(l,.05);}
-c=(c-.5)*(1.+u_con*.8)+.5;
+// contraste mexe no brilho e pouco na cor (como o Lightroom): antes ele saturava junto e deixava a pele vermelha
+{vec3 cc=(c-.5)*(1.+u_con*.8)+.5;c=mix(cc,c+(L(cc)-L(c)),.65);}
 l=L(c);float mx=max(c.r,max(c.g,c.b)),mn=min(c.r,min(c.g,c.b));
-c=mix(vec3(l),c,1.+u_sat+u_vib*(1.-(mx-mn)));
+// Vibração e Saturação protegem a pele (clara, morena, parda, negra), como no Lightroom: sem isso a pele ficava vermelha/laranja
+{vec3 hv=rgb2hsv(clamp(c,0.,1.));float hd=hv.x*360.,sk=smoothstep(0.,12.,hd)*(1.-smoothstep(42.,58.,hd))*smoothstep(.05,.12,hv.y)*(1.-smoothstep(.55,.8,hv.y))*smoothstep(.08,.2,hv.z);
+float vb=u_vib*(1.-(mx-mn)),st=u_sat;if(vb>0.)vb*=1.-.85*sk;if(st>0.)st*=1.-.45*sk;c=mix(vec3(l),c,1.+st+vb);}
 ${MXG()}
 {float lg=L(c),gS=1.-smoothstep(.2,.55,lg),gH=smoothstep(.45,.8,lg),gM=clamp(1.-gS-gH,0.,1.);vec3 cs=hsv2rgb(vec3(u_cgSH/360.,1.,1.)),cm=hsv2rgb(vec3(u_cgMH/360.,1.,1.)),ch=hsv2rgb(vec3(u_cgHH/360.,1.,1.));
 c+=gS*u_cgSS*.35*(cs-L(cs))+gM*u_cgMS*.35*(cm-L(cm))+gH*u_cgHS*.35*(ch-L(ch));}
