@@ -612,7 +612,7 @@ function stats(p){const c=p.tc;if(!c)return null;const d=c.getContext('2d').getI
 for(let i=0;i<n;i++){const r=d[i*4]/255,g=d[i*4+1]/255,b=d[i*4+2]/255,l=.2126*r+.7152*g+.0722*b;ls[i]=l;if(l<.12)dk++;if(l>.92)br++;const mx=Math.max(r,g,b);ss+=mx?(mx-Math.min(r,g,b))/mx:0;if(l>.12&&l<.88){R+=r**2.2;B+=b**2.2;m++}}
 ls.sort();const q=f=>ls[Math.min(n-1,Math.floor(f*n))];return{med:q(.5),p2:q(.02),p5:q(.05),p95:q(.95),p98:q(.98),R:m?R/m:1,B:m?B/m:1,m,dk:dk/n,br:br/n,ms:ss/n}}
 function autoVal(p,k){const t=stats(p);if(!t)return null;
-if(k=='exp'){let ev=Math.log2(.18/Math.max(t.med**2.2,.004));ev=Math.min(ev,Math.log2(1/Math.max(t.p98**2.2,.02)));return Math.round(cl(ev,-1.5,1.5)*100)/100}
+if(k=='exp'){const tg=window.__expTarget?window.__expTarget**2.2:.18;let ev=Math.log2(tg/Math.max(t.med**2.2,.004));ev=Math.min(ev,Math.log2(1/Math.max(t.p98**2.2,.02)));return Math.round(cl(ev,-2,2)*100)/100}
 if(k=='temp'){if(t.m<50)return 0;return Math.round(cl((t.B-t.R)/(.25*(t.B+t.R))*.7,-.6,.6)*100)/100}
 if(k=='con'){const sp=Math.max(.05,t.p95-t.p5);return Math.round(cl(((.75/sp-1)/.8)*.7,-.4,.5)*100)/100}return 0}
 function presetParse(raw){const t=raw.trim();let m;

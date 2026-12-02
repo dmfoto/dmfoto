@@ -163,7 +163,7 @@ body.dz #app{outline:3px dashed var(--ac);outline-offset:-6px}
 #app.guiado #flt,#app.guiado #rmf,#app.guiado #gsz,#app.guiado .tools button[data-t]{display:none}
 #app.guiado #stg button{padding:9px 18px;font-size:14px}
 /* Guiado e Edição Rápida: painel enxuto */
-#app:is(.guiado,.rapida):not(.maisaj) aside details.sec:not([data-g=presets]):not([data-g=ajustes]){display:none}
+#app:is(.guiado,.rapida):not(.maisaj) aside details.sec:not([data-g=presets]):not([data-g=ajustes]):not([data-g=texto]){display:none}#app.rapida aside details[data-g=texto]>summary{font-size:0}#app.rapida aside details[data-g=texto]>summary::before{content:'✨ Descreva a edição';font-size:13px}
 #app:is(.guiado,.rapida):not(.maisaj) #sl .row:not(:has([data-k=exp],[data-k=con],[data-k=vib],[data-k=tex])){display:none}
 #app:is(.guiado,.rapida) #xrap{display:flex;flex-direction:column;gap:8px;margin-top:12px}
 #app:is(.guiado,.rapida):not(.maisaj) aside details[data-g=presets] .sb>div:not(.looks){display:none!important}#app.guiado .bar{display:none!important}
