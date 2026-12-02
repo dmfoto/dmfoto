@@ -36,3 +36,7 @@ if(m&&busy){clearTimeout(hide);pg.classList.add('on');pg.classList.remove('done'
 else if(pg.classList.contains('on')&&!pg.classList.contains('done')){pg.classList.add('done');$('#xpt').textContent='✓ '+t;clearTimeout(hide);hide=setTimeout(()=>pg.classList.remove('on'),4000)}}).observe($('#st'),{childList:true,characterData:true,subtree:true});
 })();
 
+
+// miniaturas acompanham a edição: depois de qualquer ajuste (ou desfazer/refazer), a miniatura é redesenhada
+{const t0=touch;touch=function(ix){const r=t0.apply(this,arguments);if(ix&&ix.length)markTh(ix.slice(),350);return r}}
+{const u0=undo;undo=function(redo){const A=redo?RD:U,e=A[A.length-1],ix=e?e.map(x=>x[0]):[];const r=u0.apply(this,arguments);if(ix.length)markTh(ix,0);return r}}

@@ -32,7 +32,8 @@ const k=b.dataset.x;if(k=='ifi')$('#file').click();else if(k=='ipa')$('#fdir').c
 // --- centro: barra embaixo da foto com o botão Grade ---
 const ft=document.createElement('div');ft.id='xfoot';ft.innerHTML='<button id="xgrid"></button><span id="xpos" class="mu"></span><span id="xst"></span>';$('#strip').before(ft);
 $('#xgrid').onclick=()=>{if(P.length)gridSet(!grid)};
-new MutationObserver(()=>{$('#xst').textContent=$('#st').textContent}).observe($('#st'),{childList:true,characterData:true,subtree:true});
+// em cima das miniaturas fica só a contagem de fotos (o que foi editado não aparece aqui)
+new MutationObserver(()=>{const t=$('#st').textContent||'';if(/^\d+ fotos · \d+ desfocadas$/.test(t))$('#xst').textContent=t}).observe($('#st'),{childList:true,characterData:true,subtree:true});
 function footUI(){const g=$('#xgrid');g.innerHTML=grid?'▣ Ver a foto':'▦ Grade (G)';g.classList.toggle('main',!grid&&P.length>0);g.disabled=!P.length;const v=vis(),k=v.findIndex(x=>x[1]==cur);$('#xpos').textContent=P.length?(grid?`${v.length} foto(s)`:`Foto ${k+1} de ${v.length}`):'Importe fotos pelo painel da esquerda'}
 function fltUI(){[['fCam',2],['fAth',2]].forEach(([id,min])=>{const s=$('#'+id),off=s.options.length<=min&&!s.value;s.classList.toggle('xoff',off);const l=s.previousElementSibling;if(l)l.classList.toggle('xoff',off)})}
 {const s0=strip;strip=function(){const r=s0.apply(this,arguments);footUI();expUI();fltUI();return r}}

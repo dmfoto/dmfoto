@@ -297,3 +297,7 @@ body.blurrev #xbl{display:flex}#xbl b{font-size:15px}#xbl .mu{font-size:12px}#xb
 #subm .card{width:min(460px,92vw);background:var(--pn);color:var(--tx);border:1px solid var(--bd);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:10px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
 #subm h2{margin:0;font-size:18px}#subm p{margin:0;color:var(--mu)}#subm ul{margin:0;padding-left:20px;color:var(--mu);line-height:1.6}
 #subm .row2{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:6px}#subm .row2 button{min-height:42px;padding:0 16px;font-size:14px;font-weight:600;border-radius:10px}
+
+/* filmstrip no padrão do Lightroom: todas as miniaturas do mesmo tamanho (quadradas), a foto inteira dentro, sem cortar */
+main:not(.grid) .th{width:auto;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.06);border-radius:3px}
+main:not(.grid) .th img{width:auto;height:auto;max-width:calc(100% - 8px);max-height:calc(100% - 8px);object-fit:contain;box-shadow:0 1px 3px rgba(0,0,0,.5)}
