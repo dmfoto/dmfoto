@@ -22,7 +22,8 @@ function bUI(){const nb=window.__nb||0,rest=P.filter(p=>!p.del&&p.bg&&!p.best).l
 const v=vis(),el=$('#strip');v.forEach(([p],k)=>{const d=el.children[k];if(!d||!p.bg)return;const s=document.createElement('span');s.className='bst'+(p.best?' best':'');s.textContent=p.best?`★ Melhor`:`${p.bi}/${p.bn}`;s.title=p.best?`A mais nítida de uma rajada de ${p.bn} fotos`:`Foto ${p.bi} de uma rajada de ${p.bn}`;d.appendChild(s);if(!p.best&&!window.__bestOnly)d.classList.add('bdim')})}
 bb.onclick=()=>{window.__bestOnly=!window.__bestOnly;strip();const v=vis();if(v.length&&!v.some(x=>x[1]==cur))sel(v[0][1]);say(window.__bestOnly?'Mostrando só a foto mais nítida de cada rajada.':'Mostrando todas as fotos.')};
 bk.onclick=()=>{const ix=P.map((p,i)=>[p,i]).filter(([p])=>!p.del&&p.bg&&!p.best).map(x=>x[1]);if(window.trashIx)window.trashIx(ix)};
-{const s0=strip;strip=function(){const r=s0.apply(this,arguments);if(P.some(p=>p.t===undefined))times();bUI();return r}}
+// Rajadas / "Melhor" desligado a pedido: nas miniaturas só aparece a marca de desfocada
+window.__bestOnly=false;{const s0=strip;strip=function(){const r=s0.apply(this,arguments);bb.style.display='none';bk.style.display='none';return r}}
 // ---------- comparar lado a lado (2 a 4 fotos) ----------
 const cv=document.createElement('div');cv.id='cmpv';cv.setAttribute('role','dialog');cv.setAttribute('aria-label','Comparar fotos');document.body.appendChild(cv);
 let CI=[],fo=0,urls=[];

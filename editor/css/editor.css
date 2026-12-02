@@ -303,3 +303,8 @@ main:not(.grid) .th{width:auto;aspect-ratio:1/1;display:flex;align-items:center;
 main:not(.grid) .th img{width:auto;height:auto;max-width:calc(100% - 8px);max-height:calc(100% - 8px);object-fit:contain;box-shadow:0 1px 3px rgba(0,0,0,.5)}
 
 #xprog #xpstop{align-self:flex-end;padding:4px 14px;font-size:12px}#xprog.done #xpstop{display:none}
+
+/* filmstrip: miniaturas cabem inteiras na altura da tira (sem rolagem para cima/baixo) */
+main:not(.grid) .strip{overflow-y:hidden;align-items:stretch}
+main:not(.grid) .th{height:auto;box-sizing:border-box;max-height:100%}
+main:not(.grid) .th .tag{max-width:calc(100% - 6px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

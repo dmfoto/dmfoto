@@ -40,3 +40,7 @@ else if(pg.classList.contains('on')&&!pg.classList.contains('done')){pg.classLis
 // miniaturas acompanham a edição: depois de qualquer ajuste (ou desfazer/refazer), a miniatura é redesenhada
 {const t0=touch;touch=function(ix){const r=t0.apply(this,arguments);if(ix&&ix.length)markTh(ix.slice(),350);return r}}
 {const u0=undo;undo=function(redo){const A=redo?RD:U,e=A[A.length-1],ix=e?e.map(x=>x[0]):[];const r=u0.apply(this,arguments);if(ix.length)markTh(ix,0);return r}}
+
+// roda do mouse em cima das miniaturas: passa para a próxima foto ou volta
+document.querySelector('#strip').addEventListener('wheel',e=>{if(grid||!P.length||e.ctrlKey)return;const d=Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX;if(Math.abs(d)<4)return;e.preventDefault();
+const n=performance.now();if(n-(window.__whT||0)<90)return;window.__whT=n;navPhoto(d>0?1:-1)},{passive:false});
