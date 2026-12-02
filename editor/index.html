@@ -197,6 +197,7 @@ body.dz #app{outline:3px dashed var(--ac);outline-offset:-6px}
 #xath .xtip{font-size:12px;line-height:1.45;color:var(--mu);margin-top:8px}
 /* ===== barra do topo: só o botão Layout ===== */
 body:not(.perfon) #perf{display:none}
+#cfg,#hq,header #brand{display:none!important}
 #tbar{display:flex;align-items:center;gap:14px;height:46px;flex:none;padding:0 14px;background:var(--pn);border-bottom:1px solid var(--bd);position:relative;z-index:95}
 #tbar .tb{font-weight:800;font-size:15px;white-space:nowrap}
 #tlay{display:flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:9px;font-weight:600;font-size:14px}
@@ -227,8 +228,8 @@ body:not(.perfon) #perf{display:none}
 #xexp .xbig{min-height:46px;font-size:15px;font-weight:700;border-radius:10px;margin-top:4px}
 #app.lr #xfoot{display:flex;align-items:center;gap:10px;padding:6px 10px;background:var(--pn);border-top:1px solid var(--bd);min-width:0}
 #xfoot button{font-weight:600}#xfoot #xst{margin-left:auto;color:var(--mu);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-#app.lr aside details.sec>.sb>p.hint:last-child,#app.lr #cmo:empty{display:none}#app.lr #cmd{min-height:0;height:64px}
-#app.lr #pexp,#app.lr #pimp{display:none}
+aside details.sec>.sb>p.hint:last-child,#cmo:empty{display:none}#cmd{min-height:0;height:64px}
+#pexp,#pimp{display:none}
 #app.lr #hist{display:block;width:100%;height:64px;border-radius:8px;background:var(--st);margin-bottom:8px}
 </style></head><body>
 <div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dt"><div class="bx"><h3 id="dt">Onde colocar as <span id="dn"></span> fotos?</h3>
@@ -1240,11 +1241,12 @@ const pop=document.createElement('div');pop.id='tpop';pop.hidden=true;pop.setAtt
 const TC={'':'linear-gradient(90deg,#eceff1 50%,#181c1f 50%)',light:'#eceff1',dark:'#181c1f',grafite:'#2b2b2b',meianoite:'#111a2e',quadra:'#12251a',porsol:'#241915',papel:'#fffdf9',preto:'#000'};
 function list(id,sw){let h='',g=null;[...$('#'+id).querySelectorAll('option')].forEach(o=>{const og=o.parentNode.tagName=='OPTGROUP'?o.parentNode.label:'';if(og!==g){g=og;if(og)h+=`<div class="tgh">${escH(og)}</div>`}
 h+=`<button class="op${$('#'+id).value===o.value?' on':''}" data-id="${id}" data-v="${escH(o.value)}">${sw?`<span class="tsw" style="background:${TC[o.value]||'#888'}"></span>`:''}${escH(o.textContent||'Padrão')}</button>`});return h}
-function render(){pop.innerHTML=`<div><h3>Layout</h3>${list('lay')}</div><div><h3>Cores</h3>${list('thm',1)}</div><div class="adv"><b style="color:var(--tx)">Avançado</b><label>Desempenho <select id="tprof">${$('#prof').innerHTML}</select></label><label><input type="checkbox" id="tperf"${document.body.classList.contains('perfon')?' checked':''}> Mostrar dados de desempenho</label></div>`;$('#tprof').value=$('#prof').value}
+function render(){pop.innerHTML=`<div><h3>Layout</h3>${list('lay')}</div><div><h3>Cores</h3>${list('thm',1)}</div><div class="adv"><b style="color:var(--tx)">Avançado</b><label>Desempenho <select id="tprof">${$('#prof').innerHTML}</select></label><label>Nome do programa <input id="tname" maxlength="28" value="${escH($('#brand').textContent)}" style="width:150px;font:inherit;color:var(--tx);background:var(--st);border:1px solid var(--bd);border-radius:6px;padding:4px 8px"></label><label>Sensibilidade de desfoque <input type="range" id="tthr" min="${$('#thr').min}" max="${$('#thr').max}" value="${$('#thr').value}" style="width:120px;vertical-align:middle"></label><label><input type="checkbox" id="tperf"${document.body.classList.contains('perfon')?' checked':''}> Mostrar dados de desempenho</label></div>`;$('#tprof').value=$('#prof').value}
 const open=o=>{if(o){render();pop.hidden=false}else pop.hidden=true;$('#tlay').setAttribute('aria-expanded',o?'true':'false')};
 $('#tlay').onclick=()=>open(pop.hidden);
 pop.addEventListener('click',e=>{const b=e.target.closest('.op');if(!b)return;const s=$('#'+b.dataset.id);s.value=b.dataset.v;s.dispatchEvent(new Event('change'));render()});
-pop.addEventListener('change',e=>{if(e.target.id=='tprof'){const s=$('#prof');s.value=e.target.value;s.dispatchEvent(new Event('change'))}else if(e.target.id=='tperf'){document.body.classList.toggle('perfon',e.target.checked);LS('dmPerf',e.target.checked?'1':'0')}});
+pop.addEventListener('input',e=>{if(e.target.id=='tthr'){const s=$('#thr');s.value=e.target.value;s.dispatchEvent(new Event('input'));s.dispatchEvent(new Event('change'))}});
+pop.addEventListener('change',e=>{if(e.target.id=='tname'){const v=e.target.value.trim();if(!v)return;$('#brand').click();const i=$('#brandIn');if(i){i.value=v;i.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'}))}}else if(e.target.id=='tprof'){const s=$('#prof');s.value=e.target.value;s.dispatchEvent(new Event('change'))}else if(e.target.id=='tperf'){document.body.classList.toggle('perfon',e.target.checked);LS('dmPerf',e.target.checked?'1':'0')}});
 addEventListener('pointerdown',e=>{if(!pop.hidden&&!pop.contains(e.target)&&!tb.contains(e.target))open(false)},true);
 addEventListener('keydown',e=>{if(e.key=='Escape'&&!pop.hidden){open(false);$('#tlay').focus()}});
 // --- lado esquerdo: Fotos, Importação, Exportação ---
