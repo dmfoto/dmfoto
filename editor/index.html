@@ -358,6 +358,7 @@ body.wbpick #cv{cursor:crosshair}
 <details class="sec" open><summary>Presets</summary><div class="sb"><div class="looks" id="looks"></div>
 <div style="display:flex;gap:6px;margin-top:8px"><button id="all">Aplicar a todas</button><button id="rst">Zerar</button></div><div style="display:flex;gap:6px;margin-top:8px"><input id="pname" placeholder="Nome do preset" aria-label="Nome do novo preset"><button id="psave">Salvar preset</button></div><div style="display:flex;gap:6px;margin-top:8px"><button id="pexp" title="Baixa um arquivo com todos os seus presets (backup)">Exportar presets</button><button id="pimp" title="Carrega presets de um arquivo exportado">Importar presets</button><input type="file" id="pfile" accept=".json,application/json" hidden></div></div></details>
 <details class="sec" open><summary>Ajustes</summary><div class="sb"><p class="mu hint" style="padding:0 0 4px">Duplo clique no controle zera.</p><div id="sl"></div></div></details>
+<details class="sec" id="secDet" open><summary>Detalhes</summary><div class="sb"><p class="mu hint" style="padding:0 0 4px">Nitidez, claridade, ruído e cantos da foto. Duplo clique no controle zera.</p><div id="sld"></div></div></details>
 <details class="sec" id="secCrop"><summary>Recorte</summary><div class="sb"><div class="looks" id="ars"></div><div style="display:flex;gap:6px;margin-top:6px"><button data-o="h" style="flex:1">Horizontal</button><button data-o="v" style="flex:1">Vertical</button></div><div style="display:flex;gap:6px;margin-top:6px"><button id="rot" title="Atalho: X">Girar (X)</button><button id="rcr">Restaurar</button></div><p class="mu hint" id="cinfo" style="padding:6px 0 0"></p>
 <label class="ck" hidden style="margin-top:8px"><input type="checkbox" id="apc"> Mostrar já recortada ao soltar</label>
 <button id="apb" style="width:100%;margin-top:4px" title="Atalho: Enter ou duplo clique na foto. Para voltar a ajustar: botão Recorte ou tecla R">Concluir recorte (Enter)</button>
@@ -407,8 +408,8 @@ if(uRot!=0.){vec2 d=uv-.5;d.x*=uAsp;float cs=cos(uRot),sn=sin(uRot);d=vec2(cs*d.
 if(uv.x<0.||uv.x>1.||uv.y<0.||uv.y>1.){o=vec4(.09,.1,.11,1.);return;}
 vec3 c=S(uv);
 if(uBase>.5){float l0=L(c);c=mix(vec3(l0),c,1.16);}
-if(u_nr>0.){vec2 tx=1./vec2(textureSize(uT,0));vec3 a=vec3(0.);float ws=0.,lc=L(c),sg=.035+.11*u_nr;for(int j=-2;j<=2;j++)for(int i=-2;i<=2;i++){vec3 q=S(uv+vec2(float(i),float(j))*tx*1.5);float w=exp(-float(i*i+j*j)/4.5)*exp(-pow((L(q)-lc)/sg,2.));a+=q*w;ws+=w;}vec3 nb=a/ws;vec3 cn=nb-L(nb);c=mix(c,nb,u_nr*.8);c=vec3(L(c))+mix(c-L(c),cn,min(1.,u_nr*1.3));}
-if(u_sharp!=0.){vec2 tx=1./vec2(textureSize(uT,0));vec3 bs=(S(uv+vec2(tx.x,0.))+S(uv-vec2(tx.x,0.))+S(uv+vec2(0.,tx.y))+S(uv-vec2(0.,tx.y)))*.25;vec3 dd=c-bs;float m=smoothstep(.012,.05,abs(L(dd)));c+=dd*(u_sharp>0.?u_sharp*1.6*m:u_sharp*.9);}
+if(u_nr>0.){vec2 tx=1./vec2(textureSize(uT,0));vec3 a=vec3(0.),ca=vec3(0.);float ws=0.,cw=0.,lc=L(c),sg=.02+.065*u_nr;for(int j=-2;j<=2;j++)for(int i=-2;i<=2;i++){vec2 o=vec2(float(i),float(j));vec3 q=S(uv+o*tx);float d=(L(q)-lc)/sg,w=exp(-dot(o,o)/3.)*exp(-d*d);a+=q*w;ws+=w;vec3 q2=S(uv+o*tx*2.5);float d2=(L(q2)-lc)/(sg*3.),w2=exp(-dot(o,o)/6.)*exp(-d2*d2);ca+=(q2-L(q2))*w2;cw+=w2;}float lum=L(c),ln=L(a/ws);lum=mix(lum,ln,u_nr*.9);vec3 ch=mix(c-L(c),ca/cw,min(1.,u_nr*1.6));c=vec3(lum)+ch;}
+if(u_sharp>0.){vec2 tx=1./vec2(textureSize(uT,0));vec3 bs=(S(uv+vec2(tx.x,0.))+S(uv-vec2(tx.x,0.))+S(uv+vec2(0.,tx.y))+S(uv-vec2(0.,tx.y)))*.25;vec3 dd=c-bs;float m=smoothstep(.012,.05,abs(L(dd)));c+=dd*max(u_sharp,0.)*1.6*m;}
 vec2 A=vec2(.0012,.0012*uAsp),B=vec2(.005,.005*uAsp);
 vec3 b1=(S(uv+vec2(A.x,0.))+S(uv-vec2(A.x,0.))+S(uv+vec2(0.,A.y))+S(uv-vec2(0.,A.y)))*.25;
 vec3 b2=c;if(u_clar!=0.){vec3 ac=vec3(0.);for(int i=0;i<32;i++){float fi=float(i)+.5,rr=sqrt(fi/32.)*.0085,th=fi*2.39996;ac+=S(uv+vec2(cos(th)*rr,sin(th)*rr*uAsp));}b2=ac/32.;}
@@ -604,7 +605,7 @@ function crop(){const p=P[cur],e=$('#crop');cropInfo(p);if(tab=='edit'){e.style.
 
 // ui
 
-$('#sl').innerHTML=LB.map(([k,n])=>`<div class="row"><span>${n}</span><input type="range" data-k="${k}" min="${k=='exp'||k=='temp'||k=='tint'?-2:-1}" max="${k=='exp'||k=='temp'||k=='tint'?2:1}" step=".01" value="0"><span></span></div>`).join('');
+$('#sl').innerHTML=LB.map(([k,n])=>`<div class="row"><span>${n}</span><input type="range" data-k="${k}" min="${k=='exp'||k=='temp'||k=='tint'?-2:k=='sharp'||k=='nr'?0:-1}" max="${k=='exp'||k=='temp'||k=='tint'?2:1}" step=".01" value="0"><span></span></div>`).join('');['sharp','clar','nr','vig'].forEach(k=>{const r=document.querySelector('#sl input[data-k='+k+']');if(r)$('#sld').appendChild(r.closest('.row'))});
 $('#ars').innerHTML=['1:1','4:3','9:16','16:9','free'].map(k=>`<button data-a="${k}">${AR[k][0]}</button>`).join('');
 function sync(){const p=P[cur];if(!p)return;document.querySelectorAll('input[data-k]').forEach(i=>{const k=i.dataset.k;const v=p.s[k]||0;i.value=v;i.nextElementSibling.textContent=k=='exp'?v.toFixed(2):/^cg.H$/.test(k)?Math.round(v)+'°':Math.round(v*100)});
 document.querySelectorAll('[data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l==p.look));document.querySelectorAll('[data-a]').forEach(b=>b.classList.toggle('on',b.dataset.a==(p.ar=='3:4'?'4:3':p.ar)));drawCrv();cropInfo(p);cgSw(p)}
@@ -1101,7 +1102,7 @@ const RAIL=[['imp','Importar'],['dir','Pasta'],['nav','Pastas'],['grid','Grade']
 $('#rail').innerHTML=RAIL.map(([k,t])=>`<button data-r="${k}" title="${t}" aria-label="${t}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[k]}"></path></svg><span>${t}</span></button>`).join('');
 const ATG=[['texto','Texto'],['presets','Presets'],['ajustes','Ajustes'],['curvas','Curvas'],['cores','Cores'],['recorte','Recorte']];
 $('#atabs').innerHTML=ATG.map(([k,t])=>`<button data-at="${k}">${t}</button>`).join('');
-(()=>{const m={'Comandos por texto':'texto','Presets':'presets','Ajustes':'ajustes','Recorte':'recorte','Curvas':'curvas','Misturador de cores':'cores','Correção de cores':'cores'};document.querySelectorAll('aside details.sec').forEach(d=>{const g=m[d.querySelector('summary').textContent];if(g)d.dataset.g=g});
+(()=>{const m={'Comandos por texto':'texto','Presets':'presets','Ajustes':'ajustes','Detalhes':'ajustes','Recorte':'recorte','Curvas':'curvas','Misturador de cores':'cores','Correção de cores':'cores'};document.querySelectorAll('aside details.sec').forEach(d=>{const g=m[d.querySelector('summary').textContent];if(g)d.dataset.g=g});
 // agrupa as opções do cabeçalho
 const cfg=document.createElement('div');cfg.id='cfg';['#hw','#thm','#lay','#prof','#thr'].forEach(q=>{const e=$(q);cfg.appendChild(e.closest('label')||e)});$('#st').before(cfg);
 // Layout e Desempenho ficam sempre visíveis no topo, em todos os layouts

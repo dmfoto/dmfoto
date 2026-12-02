@@ -1,7 +1,7 @@
 // DM Editor: funciona sem internet e se atualiza sozinho.
 // A tela principal vem sempre da internet quando houver conexão (a cópia guardada é só para quando estiver offline).
 // Ao publicar uma versão nova, troque o V abaixo.
-const V='dm-editor-v14',ARQ=['./','./index.html','./baixar.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png'];
+const V='dm-editor-v15',ARQ=['./','./index.html','./baixar.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png'];
 // cache:'reload' ignora a cópia do navegador e baixa os arquivos de novo do site
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>Promise.all(ARQ.map(u=>c.add(new Request(u,{cache:'reload'})).catch(()=>{})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil((async()=>{
