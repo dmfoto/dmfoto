@@ -33,7 +33,7 @@ if(k=='z'||k=='Z'){e.preventDefault();zoom100()}else if(k=='\\'){e.preventDefaul
 const pg=document.createElement('div');pg.id='xprog';pg.setAttribute('role','status');pg.innerHTML='<span id="xpt"></span><div class="bar2"><i></i></div>';document.body.appendChild(pg);
 let hide=null;new MutationObserver(()=>{const t=$('#st').textContent||'',m=t.match(/(\d+)\s*\/\s*(\d+)/),busy=/(Exportando|Importando|Restaurando|Analisando|Abrindo|Lendo|Procurando)/i.test(t);
 if(m&&busy){clearTimeout(hide);pg.classList.add('on');pg.classList.remove('done');$('#xpt').textContent=t;pg.querySelector('i').style.width=Math.min(100,100*m[1]/Math.max(1,m[2]))+'%'}
-else if(pg.classList.contains('on')&&!pg.classList.contains('done')){pg.classList.add('done');$('#xpt').textContent='✓ '+t;clearTimeout(hide);hide=setTimeout(()=>pg.classList.remove('on'),4000)}}).observe($('#st'),{childList:true,characterData:true,subtree:true});
+else if(pg.classList.contains('on')&&!pg.classList.contains('done')){pg.classList.add('done');$('#xpt').textContent=(/cancelad|Falha|parad/i.test(t)?'':'✓ ')+t;clearTimeout(hide);hide=setTimeout(()=>pg.classList.remove('on'),4000)}}).observe($('#st'),{childList:true,characterData:true,subtree:true});
 })();
 
 
@@ -52,3 +52,7 @@ const n=performance.now();if(n-(window.__whT||0)<90)return;window.__whT=n;navPho
 // ao abrir o programa (biblioteca restaurada) ou importar, a miniatura de cada foto editada é redesenhada com a edição
 {const ed=p=>{if(p.look)return true;for(const k in p.s)if(p.s[k]&&!(k in DEF&&DEF[k]===p.s[k]))return true;const r=p.r;if(r&&(r.x||r.y||r.w<1||r.h<1)||p.rot)return true;try{return JSON.stringify(p.cv)!==JSON.stringify(newCv())}catch(_){return false}};
 const s0=strip;strip=function(){const r=s0.apply(this,arguments);const q=[];P.forEach((p,i)=>{if(p&&p.tc&&!p._thE){p._thE=1;if(ed(p))q.push(i)}});if(q.length)markTh(q,150);return r}}
+
+// botão Cancelar na barra de progresso da importação
+{const g=$('#xprog'),b=document.createElement('button');b.id='xpimp';b.textContent='Cancelar importação';b.hidden=true;b.onclick=()=>{window.__impStop=true;b.disabled=true;b.textContent='Cancelando…'};if(g)g.appendChild(b);
+new MutationObserver(()=>{const t=$('#st').textContent||'',on=!!window.__importing&&/^Importando \d+\/\d+/.test(t);if(on&&b.hidden){b.hidden=false;b.disabled=false;b.textContent='Cancelar importação'}else if(!on)b.hidden=true}).observe($('#st'),{childList:true,characterData:true,subtree:true})}

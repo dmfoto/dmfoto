@@ -41,5 +41,12 @@ const w=c.offsetWidth,h=c.offsetHeight;c.style.left=Math.max(4,Math.min(x,innerW
 // clicar numa pasta sai da Lixeira
 ['#tree','#xlix'].forEach(q=>$(q).addEventListener('click',e=>{const r=e.target.closest('.fl');if(!r)return;if(r.classList.contains('trash')){enter()}else if(TRASH){leave()}},true));
 window.trashIx=trashIx;
+// botão direito na Lixeira (no painel da esquerda): Restaurar lixeira ou Apagar lixeira, com confirmação
+['#tree','#xlix'].forEach(q=>{const el=$(q);if(!el)return;el.addEventListener('contextmenu',e=>{const r=e.target.closest('.fl.trash');if(!r)return;e.preventDefault();e.stopPropagation();
+const all=P.map((p,i)=>[p,i]).filter(([p])=>p.del).map(x=>x[1]),n=all.length,c=$('#ctx');c.innerHTML='';
+const add=(t,f,cls)=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('role','menuitem');if(cls)b.className=cls;b.disabled=!n;b.onclick=()=>{c.classList.remove('on');f()};c.appendChild(b)};
+add(`Restaurar lixeira (${n})`,async()=>{const a=await ask(`Restaurar as ${n} foto(s) da Lixeira?`,'Todas as fotos da Lixeira voltam para a biblioteca, nas pastas onde estavam.','Restaurar',false);if(a.ok)restoreIx(all)});
+add(`Apagar lixeira (${n})`,()=>purgeIx(all),'dang');
+if(!n){const p=document.createElement('div');p.className='mu';p.style.cssText='padding:6px 12px;font-size:12px';p.textContent='A Lixeira está vazia.';c.appendChild(p)}
+c.classList.add('on');const w=c.offsetWidth,h=c.offsetHeight;c.style.left=Math.max(4,Math.min(e.clientX,innerWidth-w-4))+'px';c.style.top=Math.max(4,Math.min(e.clientY,innerHeight-h-4))+'px'},true)});
 })();
-
