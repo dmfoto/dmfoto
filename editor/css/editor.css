@@ -286,3 +286,14 @@ body.blurrev #xbl{display:flex}#xbl b{font-size:15px}#xbl .mu{font-size:12px}#xb
 #tourC .dots{display:flex;gap:4px}#tourC .dots i{width:7px;height:7px;border-radius:50%;background:var(--bd)}#tourC .dots i.on{background:var(--ac)}
 #tourC kbd{font:inherit;font-size:12px;font-weight:700;padding:1px 6px;border-radius:5px;background:var(--st);border:1px solid var(--bd);color:var(--tx)}
 #xrec{display:none;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;background:color-mix(in srgb,var(--ac) 14%,var(--pn));border-bottom:1px solid var(--bd)}#xrec b{font-size:14px}#xrec .mu{font-size:12px}#xrec .sp{flex:1}
+/* ===== programa instalado: arrastar a janela pela barra do topo (Windows e Mac) ===== */
+#tbar{-webkit-app-region:drag;app-region:drag;-webkit-user-select:none;user-select:none}
+#tbar button,#tbar input,#tbar select,#tbar a,#tpop{-webkit-app-region:no-drag;app-region:no-drag}
+@media (display-mode: window-controls-overlay){
+  #tbar{height:env(titlebar-area-height,46px);min-height:38px;padding-left:max(14px,env(titlebar-area-x,0px));padding-right:calc(100vw - env(titlebar-area-x,0px) - env(titlebar-area-width,100vw) + 8px)}
+  #tpop{top:calc(env(titlebar-area-height,46px) + 4px)}
+}
+#subm{position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center}
+#subm .card{width:min(460px,92vw);background:var(--pn);color:var(--tx);border:1px solid var(--bd);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:10px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+#subm h2{margin:0;font-size:18px}#subm p{margin:0;color:var(--mu)}#subm ul{margin:0;padding-left:20px;color:var(--mu);line-height:1.6}
+#subm .row2{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:6px}#subm .row2 button{min-height:42px;padding:0 16px;font-size:14px;font-weight:600;border-radius:10px}

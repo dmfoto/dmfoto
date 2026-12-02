@@ -36,7 +36,7 @@ c=pow(max(c,0.),vec3(2.2));c*=exp2(u_exp);
 c*=vec3(1.+.25*u_temp,1.-.2*u_tint,1.-.25*u_temp);
 c=pow(max(c,0.),vec3(.4545));
 float l=L(c);
-c+=u_sh*.25*(1.-smoothstep(0.,.5,l))+u_bl*.2*(1.-smoothstep(0.,.35,l));
+{float ws=1.-smoothstep(0.,.5,l),wb=1.-smoothstep(0.,.3,l),dl=u_sh*.3*ws+u_bl*.2*wb,l2=clamp(l+dl,0.,1.);vec3 cg=c*(l2/max(l,.03)),ca=c+dl;c=mix(ca,cg,smoothstep(0.,.08,l));}
 {float dh=u_hi*.3*smoothstep(.3,.95,l)+u_wh*.2*smoothstep(.65,1.,l);float l2=clamp(l+dh,0.,1.);if(dh<0.)c*=l2/max(l,.001);else c+=dh*(1.-.5*(1.-l))*c/max(l,.05);}
 c=(c-.5)*(1.+u_con*.8)+.5;
 l=L(c);float mx=max(c.r,max(c.g,c.b)),mn=min(c.r,min(c.g,c.b));
@@ -74,7 +74,9 @@ const hW=(p,w,r)=>w*p.W/(p.H*r),wH=(p,h,r)=>h*p.H*r/p.W;
 let gpuName='GPU não detectada',cores=navigator.hardwareConcurrency||4,mem=navigator.deviceMemory||4,auto=1;
 try{const t=document.createElement('canvas').getContext('webgl2');const e=t.getExtension('WEBGL_debug_renderer_info');gpuName=e?t.getParameter(e.UNMASKED_RENDERER_WEBGL):'GPU';
 const weak=/Intel|UHD|Mali|Adreno|SwiftShader|llvmpipe/i.test(gpuName)&&!/Arc|Iris Xe/i.test(gpuName),strong=/NVIDIA|RTX|GTX|Radeon|Apple M|Apple GPU/i.test(gpuName);
-const sc=(strong&&!weak?2:weak?0:1)+(cores>=8?1:0)+(mem>=8?1:0);auto=sc>=3?2:sc>=2?1:0}catch(_){}
+const sc=(strong&&!weak?2:weak?0:1)+(cores>=8?1:0)+(mem>=8?1:0);auto=sc>=3?2:sc>=2?1:0;
+// Mac (chip M) e telas retina: 'Equilibrado' já tem qualidade de sobra e fica bem mais leve
+if((/Apple/i.test(gpuName)||/Mac/i.test(navigator.platform||''))&&auto>1)auto=1}catch(_){}
 tier=auto;
 
 
@@ -141,7 +143,8 @@ fix(document.body);new MutationObserver(ms=>{for(const m of ms){if(m.type=='char
 const pf=E('perf');try{if(localStorage.getItem('dmPF')=='1')pf.classList.add('mini')}catch(_){}
 pf.addEventListener('click',()=>{pf.classList.toggle('mini');try{localStorage.setItem('dmPF',pf.classList.contains('mini')?'1':'0')}catch(_){}});
 let fr=0,t0=performance.now(),lastTick=performance.now(),busy=0;
-const loop=()=>{fr++;requestAnimationFrame(loop)};requestAnimationFrame(loop);
+// só conta quadros quando o painel de desempenho está visível (economiza processador e bateria)
+let running=false;const loop=()=>{fr++;if(document.body.classList.contains('perfon'))requestAnimationFrame(loop);else running=false};setInterval(()=>{if(!running&&document.body.classList.contains('perfon')){running=true;requestAnimationFrame(loop)}},500);
 window.__rms=0;
 setInterval(()=>{const n=performance.now(),dt=n-t0,fps=fr*1000/dt;fr=0;t0=n;const lag=Math.max(0,n-lastTick-500);lastTick=n;busy=busy*.5+Math.min(1,lag/250)*.5;
 const hid=document.hidden;E('pf1').textContent=hid?'pausado':fps>=58?'60':Math.round(fps);bar(E('pb1'),Math.min(1,fps/60));
@@ -229,7 +232,7 @@ async function sel(i){{const c0=cur;cur=-1;if(tab=='crop')goTab('edit');}cur=i;s
 const s=Math.min(1,TIERS[tier].px/Math.max(b.width,b.height));pw=Math.round(b.width*s);ph=Math.round(b.height*s);
 const c=document.createElement('canvas');c.width=pw;c.height=ph;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(b,0,0,pw,ph);b.close();
 pc=c;pF=null;if(RAWC&&RAWC.p!==p)RAWC=null;zoom=false;pr.tex(c,pw,ph);$('#empty').style.display='none';$('#stage').style.display='block';sync();draw();if(p.raw)upgradeRaw(i,p)}
-function draw(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{const p=P[cur];if(!p)return;const e=tab=='edit',r=e?p.r:{x:0,y:0,w:1,h:1};vw=Math.max(1,Math.round((zoom?zw:pw)*r.w));vh=Math.max(1,Math.round((zoom?zh:ph)*r.h));const __t=performance.now();pr.draw(p.s,r,vw,vh,ld(p),p.rot);try{pr.g.finish()}catch(_){}window.__rms=performance.now()-__t;window.__rbusy=performance.now();cmpDraw(p,r);markTh([cur],300);fit();histUpdate();const gv=!e;$('#crop').classList.toggle('cm',e);$('#crop').style.display=gv?'block':'none';crop()})}
+function draw(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{const p=P[cur];if(!p)return;const e=tab=='edit',r=e?p.r:{x:0,y:0,w:1,h:1};vw=Math.max(1,Math.round((zoom?zw:pw)*r.w));vh=Math.max(1,Math.round((zoom?zh:ph)*r.h));const __t=performance.now();pr.draw(p.s,r,vw,vh,ld(p),p.rot);if(document.body.classList.contains('perfon'))try{pr.g.finish()}catch(_){}window.__rms=performance.now()-__t;window.__rbusy=performance.now();cmpDraw(p,r);markTh([cur],300);fit();histUpdate();const gv=!e;$('#crop').classList.toggle('cm',e);$('#crop').style.display=gv?'block':'none';crop()})}
 function fit(){const v=$('.view'),r=v.getBoundingClientRect(),two=v.classList.contains('cmp');fk=Math.min((r.width/(two?2:1)-20)/vw,(r.height-20)/vh);const k=zoom?Math.max(zk,fk):fk;$('#cv').style.width=vw*k+'px';$('#cv').style.height=vh*k+'px';if(two){$('#cvB').style.width=vw*k+'px';$('#cvB').style.height=vh*k+'px'}$('#cv').style.cursor=zoom?'grab':'';
 if(anchor){const g=$('#stage').getBoundingClientRect();v.scrollLeft+=g.left+anchor.fx*g.width-anchor.ex;v.scrollTop+=g.top+anchor.fy*g.height-anchor.ey;anchor=null}}
 addEventListener('resize',()=>{if(cur>=0)fit()});
