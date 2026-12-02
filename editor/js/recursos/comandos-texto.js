@@ -23,8 +23,8 @@ const RULES=[
 // cores vivas
 [/\bcores?\s+(mais\s+|bem\s+)?(viv\w*|fort\w*|intens\w*|saturad\w*|chamativ\w*)/g,(m)=>' aumentar vibracao '+(/bem|muito|bastante|fort/.test(m)?45:30)+' , aumentar saturacao 10 , '],
 [/\bcores?\s+(mais\s+)?(suav\w*|apagad\w*|leve\w*)/g,' diminuir saturacao 15 , '],
-// estilo
-[/\b(estilo|tipo|cara de|look|clima de)\s+(de\s+)?(cinema|filme|cinematografic\w*)/g,' aumentar cinematografico 45 , '],
+// "estilo cinema" não liga o Cinematográfico sozinho: ele só entra quando a pessoa mexe nele
+[/\b(estilo|tipo|cara de|look|clima de)\s+(de\s+)?(cinema|filme|cinematografic\w*)/g,' '],
 // claridade
 [/\b(um\s+)?pouc[ao]\s+de\s+claridade/g,' aumentar claridade 12 , '],
 [/\b(muita|bastante)\s+claridade/g,' aumentar claridade 40 , '],
