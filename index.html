@@ -1363,6 +1363,7 @@ function Navbar({ page, navigate }) {
           </button>
           <div className="nav-links">
             {links.map(l => <button key={l.id} className={`nav-link${page===l.id?' active':''}`} onClick={() => go(l.id)}>{l.label}</button>)}
+            <a className="nav-link" href="/editor/index.html" style={{textDecoration:'none'}}>Editor</a>
           </div>
           <button className="btn btn-primary btn-sm nav-cta" onClick={() => go('events')}><Icons.Search /> Encontrar minhas fotos</button>
           <button className="nav-hamburger" onClick={() => setMenuOpen(v => !v)}>{menuOpen ? <Icons.X /> : <Icons.Menu />}</button>
@@ -1370,6 +1371,7 @@ function Navbar({ page, navigate }) {
       </nav>
       <div className={`mobile-menu${menuOpen?' open':''}`}>
         {links.map(l => <button key={l.id} className={`nav-link${page===l.id?' active':''}`} onClick={() => go(l.id)}>{l.label}</button>)}
+        <a className="nav-link" href="/editor/index.html" style={{textDecoration:'none', display:'block', textAlign:'center', boxSizing:'border-box'}}>Editor</a>
         <button className="btn btn-primary" onClick={() => go('events')}><Icons.Search /> Encontrar minhas fotos</button>
       </div>
     </>
