@@ -170,19 +170,9 @@ if(!pr||!pr.g){$('#empty').textContent='Seu navegador não tem WebGL2. Use Chrom
 // blur analysis
 async function analyze(f){const b=await createImageBitmap(f);const W=b.width,H=b.height;
 const s=Math.min(1,1000/Math.max(W,H)),w=Math.round(W*s),h=Math.round(H*s);
-const c=document.createElement('canvas');c.width=w;c.height=h;const cx=c.getContext('2d',{willReadFrequently:true});cx.imageSmoothingQuality='high';cx.drawImage(b,0,0,w,h);b.close();
-const d=cx.getImageData(0,0,w,h).data,g=new Float32Array(w*h);for(let i=0;i<w*h;i++)g[i]=d[i*4]*.299+d[i*4+1]*.587+d[i*4+2]*.114;
-// nitidez das bordas (não depende do contraste): em cada bloco, curvatura ÷ inclinação nas bordas mais fortes, separado na horizontal e na vertical
-const land=w>=h,GX=land?12:8,GY=land?8:12,T=[],hx=new Uint32Array(256),hy=new Uint32Array(256);
-const pct=(hh,n,q)=>{let k=Math.ceil(n*q),a=0;for(let v=0;v<256;v++){a+=hh[v];if(a>=k)return v}return 255};
-for(let ty=0;ty<GY;ty++)for(let tx=0;tx<GX;tx++){const x0=Math.max(1,Math.floor(tx*w/GX)),x1=Math.min(w-1,Math.floor((tx+1)*w/GX)),y0=Math.max(1,Math.floor(ty*h/GY)),y1=Math.min(h-1,Math.floor((ty+1)*h/GY));
-hx.fill(0);hy.fill(0);let n=0;for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const i=y*w+x;hx[Math.min(255,Math.abs(g[i+1]-g[i-1])|0)]++;hy[Math.min(255,Math.abs(g[i+w]-g[i-w])|0)]++;n++}
-if(n<400)continue;const tX=Math.max(12,pct(hx,n,.92)),tY=Math.max(12,pct(hy,n,.92));let lx=0,ax=0,cx2=0,ly=0,ay=0,cy=0;
-for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const i=y*w+x,dx=Math.abs(g[i+1]-g[i-1]),dy=Math.abs(g[i+w]-g[i-w]);
-if(dx>tX){lx+=Math.abs(2*g[i]-g[i-1]-g[i+1]);ax+=dx;cx2++}if(dy>tY){ly+=Math.abs(2*g[i]-g[i-w]-g[i+w]);ay+=dy;cy++}}
-if(cx2<30||cy<30)continue;const sx=2*lx/ax,sy=2*ly/ay;T.push([(sx+sy)/2,sx,sy])}
-T.sort((a,b)=>b[0]-a[0]);const top=T.slice(0,3),m=k=>top.length?top.reduce((a,t)=>a+t[k],0)/top.length:0;
-const score=Math.round(m(0)*100),shake=top.length?Math.max(m(1),m(2))/Math.max(.01,Math.min(m(1),m(2))):1;
+const c=document.createElement('canvas');c.width=w;c.height=h;const cx=c.getContext('2d');cx.imageSmoothingQuality='high';cx.drawImage(b,0,0,w,h);b.close();
+// a nitidez NÃO é medida na importação: a busca de desfocadas só roda quando a pessoa clica em Desfocadas
+const score=0,shake=1;
 const t=document.createElement('canvas');t.height=180;t.width=Math.round(180*w/h);t.getContext('2d').drawImage(c,0,0,t.width,t.height);
 return{W,H,score,shake,tc:t,thumb:t.toDataURL('image/jpeg',.75)}}
 
@@ -221,7 +211,7 @@ $('#dok').onclick=()=>done({id:s.value?+s.value:null,par:s.value?+s.value:null,n
 $('#dno').onclick=()=>done(null);
 m.onkeydown=e=>{if(e.key=='Escape')done(null);else if(e.key=='Enter'&&e.target.tagName!='BUTTON')$('#dok').click()}})}
 async function ingest(fs,dest){fs=fs.filter(isImg);if(!pr)return;if(!fs.length){$('#st').textContent='Nenhuma imagem (JPG, PNG, WebP ou RAW) encontrada no que foi solto';return}const st=$('#st'),n=TIERS[tier].c,id=++fid,d=new Date();let done=0,fail=0;F.push({id,par:null,date:1,name:'Importação '+d.toLocaleDateString('pt-BR')+' '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})});curF=dest!=null?dest:id;tree();
-for(let i=0;i<fs.length;i+=n){await Promise.all(fs.slice(i,i+n).map(async f=>{try{const g=RAWX.test(f.name)?await rawFile(f):f;const a=await analyze(g);const cam=g.cam!==undefined?g.cam:await readCam(g);const ph0={f:g,raw:g.rawSrc||null,cam,rate:0,col:'',...a,s:{...DEF},cv:newCv(),look:'',ar:'free',r:{x:0,y:0,w:1,h:1},fs:dest!=null?[id,dest]:[id],orig:f,k:LIB.newKey()};P.push(ph0);LIB.saveFile(ph0)}catch(_){fail++}done++;st.textContent=`Analisando ${done}/${fs.length}…`}));tree();strip();const v=vis();if(v.length&&(cur<0||!inF(P[cur],curF)))sel(v[0][1])}
+for(let i=0;i<fs.length;i+=n){await Promise.all(fs.slice(i,i+n).map(async f=>{try{const g=RAWX.test(f.name)?await rawFile(f):f;const a=await analyze(g);const cam=g.cam!==undefined?g.cam:await readCam(g);const ph0={f:g,raw:g.rawSrc||null,cam,rate:0,col:'',...a,s:{...DEF},cv:newCv(),look:'',ar:'free',r:{x:0,y:0,w:1,h:1},fs:dest!=null?[id,dest]:[id],orig:f,k:LIB.newKey()};P.push(ph0);LIB.saveFile(ph0)}catch(_){fail++}done++;st.textContent=`Importando ${done}/${fs.length}…`}));tree();strip();const v=vis();if(v.length&&(cur<0||!inF(P[cur],curF)))sel(v[0][1])}
 st.textContent=`${P.length} fotos · ${P.filter(p=>(p.fb&&!p.keep)).length} desfocadas`+(fail?` · ${fail} arquivo(s) não abriram (RAW sem prévia JPEG ou arquivo inválido)`:'')+(RAWLOG.length?` · RAW: usando a prévia JPEG embutida (${Math.min(...RAWLOG.map(x=>Math.max(x.w,x.h)))} px no lado maior)`:'');RAWLOG.length=0}
 const escH=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function athOpts(){const c=$('#fAth'),v=[...new Set(P.map(p=>p.ath).filter(Boolean))].sort();const k=v.join('|');if(c.dataset.k===k)return;c.dataset.k=k;c.innerHTML='<option value="">Todos</option>'+v.map(x=>`<option value="${escH(x)}">${escH(x)}</option>`).join('')+(v.length?'<option value="none">Sem atleta</option>':'');if(fath&&fath!='none'&&!v.includes(fath))fath='';c.value=fath}

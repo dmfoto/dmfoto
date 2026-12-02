@@ -308,3 +308,13 @@ main:not(.grid) .th img{width:auto;height:auto;max-width:calc(100% - 8px);max-he
 main:not(.grid) .strip{overflow-y:hidden;align-items:stretch}
 main:not(.grid) .th{height:auto;box-sizing:border-box;max-height:100%}
 main:not(.grid) .th .tag{max-width:calc(100% - 6px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* janela de andamento da exportação */
+#xexpo{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.55)}
+#xexpo.on{display:flex}body:has(#xexpo.on) #xprog{display:none}
+#xexpo .card{width:min(460px,92vw);background:var(--pn);color:var(--tx);border:1px solid var(--bd);border-radius:14px;padding:22px 24px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+#xexpo h2{margin:0 0 16px;font-size:18px}
+#xexpo .xnums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;margin-bottom:14px}
+#xexpo .xnums b{display:block;font-size:28px;line-height:1.1}#xexpo .xnums span{font-size:12px;color:var(--mu)}
+#xexpo .bar3{height:10px;border-radius:5px;background:var(--st);overflow:hidden}#xexpo .bar3 i{display:block;height:100%;width:0;background:var(--ac);transition:width .25s}
+#xexpo p{min-height:18px;margin:12px 0 4px;font-size:13px}#xexpo .row2{display:flex;justify-content:flex-end}#xexpo .row2 button{padding:8px 22px}
