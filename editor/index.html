@@ -336,7 +336,7 @@ body.blurrev #xbl{display:flex}#xbl b{font-size:15px}#xbl .mu{font-size:12px}#xb
 <span id="flt"><span class="mu">Mostrar:</span>
 <button data-f="all" class="on">Todas</button><button data-f="blur">Desfocadas</button><button data-f="sharp">Nítidas</button>
 <span class="mu">Câmera:</span><select id="fCam" aria-label="Filtrar por câmera"><option value="">Todas</option></select>
-<span class="mu">Nota:</span><select id="fRate" aria-label="Filtrar por classificação"><option value="">Todas</option><option value="1">★ 1+</option><option value="2">★★ 2+</option><option value="3">★★★ 3+</option><option value="4">★★★★ 4+</option><option value="5">★★★★★ 5</option><option value="0">Sem nota</option></select>
+<span class="mu">Nota:</span><select id="fRate" aria-label="Filtrar por classificação"><option value="">Todas</option><option value="1">★ 1 estrela</option><option value="2">★★ 2 estrelas</option><option value="3">★★★ 3 estrelas</option><option value="4">★★★★ 4 estrelas</option><option value="5">★★★★★ 5 estrelas</option><option value="0">Sem nota</option></select>
 <span class="mu">Atleta:</span><select id="fAth" aria-label="Filtrar por atleta"><option value="">Todos</option></select>
 <span class="mu">Cor:</span><select id="fCol" aria-label="Filtrar por cor"><option value="">Todas</option><option value="red">Vermelho</option><option value="blue">Azul</option><option value="green">Verde</option><option value="yellow">Amarelo</option><option value="black">Preto</option><option value="none">Sem cor</option></select>
 </span><button id="rmf">Remover da pasta</button>
@@ -452,7 +452,7 @@ for(const k in DEF)g.uniform1f(this.loc('u_'+k),s[k]||0);g.uniform1f(this.loc('u
 
 let TRASH=false,stg='edi',triU={i:-1,u:''},autoTri=false,grid=false,P=[],cur=-1,filt='all',fcam='',frate='',fcol='',fath='',thr=100,tier=0,pr,pw=1,ph=1,raf=0,dirH=null,exR=null,F=[],curF='all',tab='edit',zoom=false,vw=1,vh=1,zw=1,zh=1,pc=null,fid=0,sl=new Set(),chn='m';
 const cl=(v,a,b)=>Math.min(b,Math.max(a,v));
-const anc=id=>{const o=F.find(f=>f.id==id);return o&&o.par!=null?[o.par,...anc(o.par)]:[]};const inF=(p,f)=>f=='all'||p.fs.some(id=>id==f||anc(id).includes(f));const rt=p=>p.rate||0,cmatch=p=>(!fath||(fath=='none'?!p.ath:p.ath==fath))&&(!fcam||(p.cam||'Sem câmera')==fcam)&&(!frate||(frate=='0'?rt(p)==0:frate=='5'?rt(p)==5:rt(p)>=+frate))&&(!fcol||(fcol=='none'?!p.col:p.col==fcol));
+const anc=id=>{const o=F.find(f=>f.id==id);return o&&o.par!=null?[o.par,...anc(o.par)]:[]};const inF=(p,f)=>f=='all'||p.fs.some(id=>id==f||anc(id).includes(f));const rt=p=>p.rate||0,cmatch=p=>(!fath||(fath=='none'?!p.ath:p.ath==fath))&&(!fcam||(p.cam||'Sem câmera')==fcam)&&(!frate||(frate=='0'?rt(p)==0:rt(p)==+frate))&&(!fcol||(fcol=='none'?!p.col:p.col==fcol));
 const vis=()=>P.map((p,i)=>[p,i]).filter(([p])=>TRASH?!!p.del:(!p.del&&(!window.__bestOnly||!p.bg||p.best)&&cmatch(p)&&inF(p,curF)&&(filt=='all'||(filt=='blur'?(p.fb&&!p.keep):(!p.fb||p.keep)))));
 const ratio=p=>{const a=AR[p.ar][1];return a==null?null:a=='o'?p.W/p.H:a};
 const hW=(p,w,r)=>w*p.W/(p.H*r),wH=(p,h,r)=>h*p.H*r/p.W;
@@ -1169,7 +1169,7 @@ $('#exOpen').onclick=()=>openExport();$('#sbexp').onclick=()=>openExport();$('#h
 const ui=ld(),br=$('#brand'),app=$('#app'),root=document.documentElement;
 const setBrand=n=>{n=(n||'').trim().slice(0,28)||'DM Editor';br.textContent=n;document.title=n+' – editor de fotos'};
 const setTheme=t=>{if(t)root.setAttribute('data-theme',t);else root.removeAttribute('data-theme')},setLay=l=>{applyLay(l)};
-setBrand(ui.brand);const th0=ui.theme===undefined?'grafite':ui.theme,ly0=(ui.lay===undefined||!ui.lv2||![...$('#lay').options].some(o=>o.value===ui.lay))?'lr':ui.lay;placeChrome();setTheme(th0);setLay(ly0);$('#thm').value=th0;$('#lay').value=ly0;if(!ui.lv2)sv({lay:ly0,lv2:1});
+setBrand(ui.brand);const th0=ui.theme===undefined?'grafite':ui.theme,ly0=ui.lay===undefined?'rapida':(!ui.lv2||![...$('#lay').options].some(o=>o.value===ui.lay))?'lr':ui.lay;placeChrome();setTheme(th0);setLay(ly0);$('#thm').value=th0;$('#lay').value=ly0;if(!ui.lv2)sv({lay:ly0,lv2:1});
 $('#thm').onchange=e=>{setTheme(e.target.value);sv({theme:e.target.value});e.target.blur()};$('#lay').onchange=e=>{const l=e.target.value;setLay(l);sv({lay:l});if(LAYTH[l]){setTheme(LAYTH[l]);$('#thm').value=LAYTH[l];sv({theme:LAYTH[l]})}e.target.blur()};
 br.onclick=()=>{if(br.querySelector('input'))return;const cur0=br.textContent,i=document.createElement('input');i.id='brandIn';i.value=cur0;i.maxLength=28;i.setAttribute('aria-label','Nome do programa');br.textContent='';br.appendChild(i);i.focus();i.select();let done=false;const fin=ok=>{if(done)return;done=true;const v=ok?i.value:cur0;setBrand(v);if(ok)sv({brand:br.textContent})};i.onkeydown=e=>{e.stopPropagation();if(e.key=='Enter')fin(true);else if(e.key=='Escape')fin(false)};i.onblur=()=>fin(true)};
 })();
