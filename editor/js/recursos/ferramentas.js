@@ -44,3 +44,6 @@ else if(pg.classList.contains('on')&&!pg.classList.contains('done')){pg.classLis
 // roda do mouse em cima das miniaturas: passa para a próxima foto ou volta
 document.querySelector('#strip').addEventListener('wheel',e=>{if(grid||!P.length||e.ctrlKey)return;const d=Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX;if(Math.abs(d)<4)return;e.preventDefault();
 const n=performance.now();if(n-(window.__whT||0)<90)return;window.__whT=n;navPhoto(d>0?1:-1)},{passive:false});
+// ao abrir o programa (biblioteca restaurada) ou importar, a miniatura de cada foto editada é redesenhada com a edição
+{const ed=p=>{if(p.look)return true;for(const k in p.s)if(p.s[k]&&!(k in DEF&&DEF[k]===p.s[k]))return true;const r=p.r;if(r&&(r.x||r.y||r.w<1||r.h<1)||p.rot)return true;try{return JSON.stringify(p.cv)!==JSON.stringify(newCv())}catch(_){return false}};
+const s0=strip;strip=function(){const r=s0.apply(this,arguments);const q=[];P.forEach((p,i)=>{if(p&&p.tc&&!p._thE){p._thE=1;if(ed(p))q.push(i)}});if(q.length)markTh(q,150);return r}}
