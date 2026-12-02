@@ -1,0 +1,22 @@
+{
+  "name": "DM Editor",
+  "short_name": "DM Editor",
+  "description": "Editor de fotos rápido para fotógrafos esportivos: triagem, edição e exportação.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone"],
+  "background_color": "#18181b",
+  "theme_color": "#18181b",
+  "lang": "pt-BR",
+  "categories": ["photo", "graphics", "productivity"],
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "file_handlers": [
+    {"action": "./index.html", "accept": {"image/jpeg": [".jpg", ".jpeg"], "image/png": [".png"], "image/webp": [".webp"]}}
+  ]
+}

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baixar DM Editor — DMFOTO</title>
+<meta name="description" content="Baixe e instale o DM Editor, editor de fotos rápido para fotógrafos esportivos. Funciona no Windows e no Mac.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="theme-color" content="#080808">
+<style>
+:root{--bg:#080808;--s1:#111;--s2:#181818;--bd:#262626;--t1:#f2f2f2;--t2:#a3a3a3;--t3:#6b6b6b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--t1);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;min-height:100vh}
+a{color:inherit}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+nav{border-bottom:1px solid var(--bd);height:64px;display:flex;align-items:center}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;width:100%}
+.logo{font-weight:900;font-style:italic;font-size:1.3rem;letter-spacing:-.02em;text-decoration:none}
+.back{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--t2);text-decoration:none}
+.back:hover{color:var(--t1)}
+.hero{padding:64px 0 40px;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+.hero img{width:96px;height:96px;border-radius:22px}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--t3);border:1px solid var(--bd);padding:4px 10px;margin-bottom:12px}
+h1{font-size:clamp(2.2rem,6vw,3.6rem);font-weight:900;font-style:italic;text-transform:uppercase;line-height:.95;letter-spacing:-.02em}
+.lead{color:var(--t2);margin-top:14px;max-width:560px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 12px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;font-weight:800;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border:1px solid var(--t1);cursor:pointer;font-family:inherit}
+.btn-primary{background:#fff;color:#000}
+.btn-primary:hover{background:#ddd}
+.btn-ghost{background:transparent;color:var(--t1);border-color:var(--bd)}
+.btn-ghost:hover{border-color:var(--t2)}
+.btn[hidden]{display:none}
+.status{font-size:.85rem;color:var(--t2);min-height:1.4em;margin-bottom:40px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:40px}
+.card{background:var(--s1);border:1px solid var(--bd);padding:24px}
+.card.me{border-color:var(--t2)}
+.card h2{font-size:1rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px;display:flex;align-items:center;gap:10px}
+.card .sub{font-size:.8rem;color:var(--t3);margin-bottom:14px}
+.card ol{padding-left:20px;color:var(--t2);font-size:.92rem}
+.card li{margin-bottom:8px}
+.card li b{color:var(--t1)}
+.card h3{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--t3);margin:18px 0 8px}
+.you{font-size:.65rem;font-weight:700;letter-spacing:.08em;background:#fff;color:#000;padding:2px 7px;display:none}
+.card.me .you{display:inline-block}
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:48px}
+.feat{border-top:1px solid var(--bd);padding-top:14px}
+.feat b{display:block;font-size:.85rem;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.feat span{color:var(--t2);font-size:.88rem}
+.faq{border-top:1px solid var(--bd);padding:28px 0 56px;color:var(--t2);font-size:.9rem}
+.faq p{margin-bottom:10px;max-width:700px}
+.faq b{color:var(--t1)}
+kbd{font-family:inherit;font-size:.8em;border:1px solid var(--bd);background:var(--s2);padding:1px 6px;color:var(--t1)}
+@media (max-width:700px){
+  .hero{grid-template-columns:1fr;padding-top:40px;gap:18px}
+  .hero img{width:72px;height:72px;border-radius:16px}
+  .grid,.feats{grid-template-columns:1fr}
+  .btn{width:100%;justify-content:center}
+}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="/">DMFOTO</a>
+  <a class="back" href="/">← Voltar ao site</a>
+</div></nav>
+
+<main class="wrap">
+  <section class="hero">
+    <img src="icons/icon-512.png" alt="Ícone do DM Editor">
+    <div>
+      <span class="tag">Windows · Mac · Grátis</span>
+      <h1>DM Editor</h1>
+      <p class="lead">Editor de fotos rápido para fotógrafos esportivos: triagem, edição e exportação. Instale como programa no seu computador, com ícone próprio, janela própria e funcionando mesmo sem internet.</p>
+    </div>
+  </section>
+
+  <div class="actions">
+    <button class="btn btn-primary" id="install" hidden>⬇ Instalar programa</button>
+    <a class="btn btn-ghost" href="index.html">Abrir no navegador</a>
+  </div>
+  <p class="status" id="status"></p>
+
+  <section class="grid">
+    <div class="card" id="card-win">
+      <h2>Windows <span class="you">Seu sistema</span></h2>
+      <p class="sub">Windows 10 ou 11 · Google Chrome ou Microsoft Edge</p>
+      <ol>
+        <li>Abra esta página no <b>Chrome</b> ou no <b>Edge</b>.</li>
+        <li>Clique em <b>Instalar programa</b> aqui em cima. Se o botão não aparecer, clique no ícone de instalar <b>(⊕ ou 🖥)</b> no canto direito da barra de endereço.</li>
+        <li>Confirme em <b>Instalar</b>.</li>
+        <li>Pronto: o DM Editor aparece no <b>Menu Iniciar</b> e pode ser fixado na <b>barra de tarefas</b>.</li>
+      </ol>
+      <h3>Para desinstalar</h3>
+      <ol><li>Abra o DM Editor, clique nos <b>⋯</b> da janela e escolha <b>Desinstalar</b>. Ou use <b>Configurações → Aplicativos</b>.</li></ol>
+    </div>
+    <div class="card" id="card-mac">
+      <h2>Mac <span class="you">Seu sistema</span></h2>
+      <p class="sub">macOS · Safari, Google Chrome ou Microsoft Edge</p>
+      <ol>
+        <li><b>No Safari</b> (macOS Sonoma ou mais novo): menu <b>Arquivo → Adicionar ao Dock</b>, depois <b>Adicionar</b>.</li>
+        <li><b>No Chrome ou Edge</b>: clique em <b>Instalar programa</b> aqui em cima, ou no ícone de instalar na barra de endereço.</li>
+        <li>Pronto: o DM Editor fica no <b>Dock</b> e na pasta <b>Aplicativos</b> (Launchpad).</li>
+      </ol>
+      <h3>Para desinstalar</h3>
+      <ol><li>Clique com o botão direito no ícone do Dock → <b>Opções → Remover do Dock</b>. No Chrome/Edge, abra o programa e use <b>⋯ → Desinstalar</b>.</li></ol>
+    </div>
+  </section>
+
+  <section class="feats">
+    <div class="feat"><b>Janela própria</b><span>Abre como um programa normal, fora do navegador.</span></div>
+    <div class="feat"><b>Funciona offline</b><span>Depois de instalado, abre mesmo sem internet.</span></div>
+    <div class="feat"><b>Abre suas fotos</b><span>JPG, PNG e WebP, direto do computador.</span></div>
+  </section>
+
+  <section class="faq">
+    <p><b>Precisa pagar ou criar conta?</b> Não. É só instalar e usar.</p>
+    <p><b>Minhas fotos vão para a internet?</b> Não. As fotos são abertas e editadas no seu próprio computador.</p>
+    <p><b>Como atualizo?</b> Automaticamente. Quando houver versão nova, ela é baixada na próxima vez que você abrir o programa com internet.</p>
+    <p><b>Usa Firefox?</b> O Firefox não instala programas desse tipo. Use o Chrome ou o Edge (Windows/Mac), ou o Safari (Mac).</p>
+  </section>
+</main>
+
+<script>
+(function(){
+  var ua = navigator.userAgent || '', plat = navigator.platform || '';
+  var isMac = /Mac/i.test(plat) || /Mac OS X/.test(ua);
+  var isWin = /Win/i.test(plat) || /Windows/.test(ua);
+  var isSafari = /Safari/.test(ua) && !/Chrome|Chromium|Edg|CriOS|FxiOS/.test(ua);
+  var isFirefox = /Firefox/.test(ua);
+  var card = document.getElementById(isMac ? 'card-mac' : (isWin ? 'card-win' : ''));
+  if (card) card.classList.add('me');
+
+  var btn = document.getElementById('install'), st = document.getElementById('status'), ev = null;
+  var installed = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+
+  var isPhone = /Android|iPhone|iPad|iPod|Mobile/i.test(ua) && !isWin;
+  if (isPhone && !installed) st.textContent = 'O DM Editor é feito para computador. Abra esta página no seu Windows ou Mac para instalar.';
+  else if (installed) st.textContent = 'O DM Editor já está instalado neste computador.';
+  else if (isSafari && isMac) st.textContent = 'No Safari: menu Arquivo → Adicionar ao Dock.';
+  else if (isFirefox) st.textContent = 'O Firefox não instala programas. Abra esta página no Chrome, Edge ou Safari.';
+
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});
+
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault(); ev = e; btn.hidden = false; st.textContent = '';
+  });
+  btn.addEventListener('click', function(){
+    if (!ev) return;
+    ev.prompt();
+    ev.userChoice.then(function(r){
+      ev = null; btn.hidden = true;
+      st.textContent = r && r.outcome === 'accepted'
+        ? 'Instalando… o DM Editor vai abrir numa janela própria.'
+        : 'Instalação cancelada. Você pode instalar depois pelo ícone na barra de endereço.';
+    });
+  });
+  window.addEventListener('appinstalled', function(){
+    btn.hidden = true; st.textContent = 'Pronto! O DM Editor foi instalado.';
+  });
+})();
+</script>
+</body>
+</html>
