@@ -35,14 +35,15 @@ if(u_nr>0.){vec2 tx=1./vec2(textureSize(uT,0));vec3 a=vec3(0.),ca=vec3(0.);float
 if(u_sharp>0.){vec2 tx=1./vec2(textureSize(uT,0));vec3 n4=S(uv+vec2(tx.x,0.))+S(uv-vec2(tx.x,0.))+S(uv+vec2(0.,tx.y))+S(uv-vec2(0.,tx.y)),n8=S(uv+tx)+S(uv-tx)+S(uv+vec2(tx.x,-tx.y))+S(uv+vec2(-tx.x,tx.y));vec3 bl3=(c*4.+n4*2.+n8)/16.;vec3 dd=c-bl3;vec2 X=vec2(2.*tx.x,0.),Y=vec2(0.,2.*tx.y),x1=vec2(0.,tx.y),y1=vec2(tx.x,0.);float gx=(L(S(uv+X))+L(S(uv+X+x1))+L(S(uv+X-x1)))-(L(S(uv-X))+L(S(uv-X+x1))+L(S(uv-X-x1))),gy=(L(S(uv+Y))+L(S(uv+Y+y1))+L(S(uv+Y-y1)))-(L(S(uv-Y))+L(S(uv-Y+y1))+L(S(uv-Y-y1)));float m=smoothstep(.08,.3,sqrt(gx*gx+gy*gy));c+=dd*u_sharp*4.5*m;}
 vec2 A=vec2(.0012,.0012*uAsp),B=vec2(.005,.005*uAsp);
 vec3 b1=(S(uv+vec2(A.x,0.))+S(uv-vec2(A.x,0.))+S(uv+vec2(0.,A.y))+S(uv-vec2(0.,A.y)))*.25;
-vec3 b2=c;if(u_clar!=0.){vec3 ac=vec3(0.);for(int i=0;i<32;i++){float fi=float(i)+.5,rr=sqrt(fi/32.)*.0085,th=fi*2.39996;ac+=S(uv+vec2(cos(th)*rr,sin(th)*rr*uAsp));}b2=ac/32.;}
+vec3 b2=c;if(u_clar!=0.){vec3 ac=c;float lc0=L(c),aw=1.;for(int i=0;i<32;i++){float fi=float(i)+.5,rr=sqrt(fi/32.)*.0085,th=fi*2.39996;vec3 q=S(uv+vec2(cos(th)*rr,sin(th)*rr*uAsp));float d=(L(q)-lc0)/.18,w=exp(-d*d);ac+=q*w;aw+=w;}b2=ac/aw;}
 c+=(c-b1)*u_tex*(u_tex<0.?.8:1.6);
 c+=(c-b2)*u_clar*(u_clar<0.?.75:1.4)*(.4+.6*(1.-abs(L(c)*2.-1.)));
 c=pow(max(c,0.),vec3(2.2));c*=exp2(u_exp);
 c*=vec3(1.+.25*u_temp,1.-.2*u_tint,1.-.25*u_temp);
 c=pow(max(c,0.),vec3(.4545));
 float l=L(c);
-{float dl=0.;if(u_sh>0.||u_bl>0.){vec3 ac=vec3(0.);for(int i=0;i<24;i++){float fi=float(i)+.5,rr=sqrt(fi/24.)*.0068,th=fi*2.39996;ac+=S(uv+vec2(cos(th)*rr,sin(th)*rr*uAsp));}ac=pow(max(ac/24.,0.),vec3(2.2))*exp2(u_exp);ac*=vec3(1.+.25*u_temp,1.-.2*u_tint,1.-.25*u_temp);float lb=clamp(L(pow(max(ac,0.),vec3(.4545))),0.,1.);float D=max(u_sh,0.)*shD(lb),Bk=max(u_bl,0.)*blD(lb),G=(lb+D+Bk)/max(lb,.01);dl=D*(1.-smoothstep(.33,.78,l))+Bk*(1.-smoothstep(.08,.4,l))+(l-lb)*(pow(G,.9)-1.)*(1.-smoothstep(.3,.6,l));}if(u_sh<0.){float D=shD(l);dl+=u_sh*.8*D*l/(l+D+.001);}if(u_bl<0.){float B=blD(l)*1.1;dl+=u_bl*B*l/(l+B+.001);}float l2=clamp(l+dl,0.,1.),r=l2/max(l,.01),k=mix(.84,.7,smoothstep(.04,.2,l))*(1.-smoothstep(.35,.55,l));c=vec3(l2)+(c-vec3(l))*clamp(1.+(r-1.)*k,.5,3.2);}
+{float dl=0.;if(u_sh>0.||u_bl>0.){vec3 ac=S(uv);for(int i=0;i<24;i++){float fi=float(i)+.5,rr=sqrt(fi/24.)*.0068,th=fi*2.39996;ac+=S(uv+vec2(cos(th)*rr,sin(th)*rr*uAsp));}ac=pow(max(ac/25.,0.),vec3(2.2))*exp2(u_exp);ac*=vec3(1.+.25*u_temp,1.-.2*u_tint,1.-.25*u_temp);float lb=clamp(L(pow(max(ac,0.),vec3(.4545))),0.,1.);float D=max(u_sh,0.)*shD(lb),Bk=max(u_bl,0.)*blD(lb),G=(lb+D+Bk)/max(lb,.01);// o detalhe por cima é limitado: sem isso, bordas fortes (braço contra fundo escuro) ganhavam um contorno claro
+dl=D*(1.-smoothstep(.33,.78,l))+Bk*(1.-smoothstep(.08,.4,l))+clamp((l-lb)*(pow(G,.95)-1.),-.05,.05)*(1.-smoothstep(.3,.6,l));}if(u_sh<0.){float D=shD(l);dl+=u_sh*.8*D*l/(l+D+.001);}if(u_bl<0.){float B=blD(l)*1.1;dl+=u_bl*B*l/(l+B+.001);}float l2=clamp(l+dl,0.,1.),r=l2/max(l,.01),k=mix(.84,.7,smoothstep(.04,.2,l))*(1.-smoothstep(.35,.55,l));c=vec3(l2)+(c-vec3(l))*clamp(1.+(r-1.)*k,.5,3.2);}
 {float dh=u_hi*.3*smoothstep(.3,.95,l)+u_wh*.2*smoothstep(.65,1.,l);float l2=clamp(l+dh,0.,1.);if(dh<0.)c*=l2/max(l,.001);else c+=dh*(1.-.5*(1.-l))*c/max(l,.05);}
 c=(c-.5)*(1.+u_con*.8)+.5;
 l=L(c);float mx=max(c.r,max(c.g,c.b)),mn=min(c.r,min(c.g,c.b));
