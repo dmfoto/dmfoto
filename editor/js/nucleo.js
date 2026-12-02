@@ -36,7 +36,7 @@ c=pow(max(c,0.),vec3(2.2));c*=exp2(u_exp);
 c*=vec3(1.+.25*u_temp,1.-.2*u_tint,1.-.25*u_temp);
 c=pow(max(c,0.),vec3(.4545));
 float l=L(c);
-{float ws=1.-smoothstep(0.,.5,l),wb=1.-smoothstep(0.,.3,l),dl=u_sh*.3*ws+u_bl*.2*wb,l2=clamp(l+dl,0.,1.);vec3 cg=c*(l2/max(l,.03)),ca=c+dl;c=mix(ca,cg,smoothstep(0.,.08,l));}
+{float ws=1.-smoothstep(0.,.55,l),wb=1.-smoothstep(0.,.3,l),dl=u_sh*.26*ws*ws+u_bl*.18*wb,l2=clamp(l+dl,0.,1.);float gn=l2/max(l,.04);vec3 ch=c-vec3(l);c=vec3(l2)+ch*clamp(sqrt(gn),.6,1.45);}
 {float dh=u_hi*.3*smoothstep(.3,.95,l)+u_wh*.2*smoothstep(.65,1.,l);float l2=clamp(l+dh,0.,1.);if(dh<0.)c*=l2/max(l,.001);else c+=dh*(1.-.5*(1.-l))*c/max(l,.05);}
 c=(c-.5)*(1.+u_con*.8)+.5;
 l=L(c);float mx=max(c.r,max(c.g,c.b)),mn=min(c.r,min(c.g,c.b));
