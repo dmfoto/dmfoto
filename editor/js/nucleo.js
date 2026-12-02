@@ -20,6 +20,8 @@ ${Object.keys(DEF).map(k=>`uniform float u_${k};`).join('')}
 vec3 S(vec2 p){return texture(uT,p).rgb;}
 float L(vec3 c){return dot(c,vec3(.2126,.7152,.0722));}
 // Sombras: quanto clarear cada nível de escuro (medido no Lightroom, Sombras +100)
+// Pretos: age só no fundo da escala, sem levantar o preto puro (é isso que acinzentava)
+float blD(float x){return .12*(1.-exp(-pow(max(x,0.)/.03,1.4)))*(1.-smoothstep(.06,.3,x));}
 float shD(float x){return .225*(1.-exp(-pow(max(x,0.)/.05,1.3)))*(1.-smoothstep(.33,.78,x));}
 vec3 rgb2hsv(vec3 c){vec4 K=vec4(0.,-1./3.,2./3.,-1.);vec4 p=mix(vec4(c.bg,K.wz),vec4(c.gb,K.xy),step(c.b,c.g));vec4 q=mix(vec4(p.xyw,c.r),vec4(c.r,p.yzx),step(p.x,c.r));float d=q.x-min(q.w,q.y),e=1e-10;return vec3(abs(q.z+(q.w-q.y)/(6.*d+e)),d/(q.x+e),q.x);}
 vec3 hsv2rgb(vec3 c){vec3 p=abs(fract(c.xxx+vec3(1.,2./3.,1./3.))*6.-3.);return c.z*mix(vec3(1.),clamp(p-1.,0.,1.),c.y);}
@@ -40,7 +42,7 @@ c=pow(max(c,0.),vec3(2.2));c*=exp2(u_exp);
 c*=vec3(1.+.25*u_temp,1.-.2*u_tint,1.-.25*u_temp);
 c=pow(max(c,0.),vec3(.4545));
 float l=L(c);
-{float Db=.12*(1.-smoothstep(0.,.3,l)),dl=0.;if(u_sh>0.){vec3 ac=vec3(0.);for(int i=0;i<24;i++){float fi=float(i)+.5,rr=sqrt(fi/24.)*.0068,th=fi*2.39996;ac+=S(uv+vec2(cos(th)*rr,sin(th)*rr*uAsp));}ac=pow(max(ac/24.,0.),vec3(2.2))*exp2(u_exp);ac*=vec3(1.+.25*u_temp,1.-.2*u_tint,1.-.25*u_temp);float lb=clamp(L(pow(max(ac,0.),vec3(.4545))),0.,1.);float D=u_sh*shD(lb),G=(lb+D)/max(lb,.01);dl=D*(1.-smoothstep(.33,.78,l))+(l-lb)*(pow(G,.9)-1.)*(1.-smoothstep(.3,.6,l));}else if(u_sh<0.){float D=shD(l);dl=u_sh*.8*D*l/(l+D+.001);}dl+=u_bl>0.?u_bl*Db:u_bl*Db*l/(l+.06);float l2=clamp(l+dl,0.,1.),r=l2/max(l,.01),k=.7*(1.-smoothstep(.35,.55,l));c=vec3(l2)+(c-vec3(l))*clamp(1.+(r-1.)*k,.5,3.2);}
+{float dl=0.;if(u_sh>0.||u_bl>0.){vec3 ac=vec3(0.);for(int i=0;i<24;i++){float fi=float(i)+.5,rr=sqrt(fi/24.)*.0068,th=fi*2.39996;ac+=S(uv+vec2(cos(th)*rr,sin(th)*rr*uAsp));}ac=pow(max(ac/24.,0.),vec3(2.2))*exp2(u_exp);ac*=vec3(1.+.25*u_temp,1.-.2*u_tint,1.-.25*u_temp);float lb=clamp(L(pow(max(ac,0.),vec3(.4545))),0.,1.);float D=max(u_sh,0.)*shD(lb),Bk=max(u_bl,0.)*blD(lb),G=(lb+D+Bk)/max(lb,.01);dl=D*(1.-smoothstep(.33,.78,l))+Bk*(1.-smoothstep(.08,.4,l))+(l-lb)*(pow(G,.9)-1.)*(1.-smoothstep(.3,.6,l));}if(u_sh<0.){float D=shD(l);dl+=u_sh*.8*D*l/(l+D+.001);}if(u_bl<0.){float B=blD(l)*1.1;dl+=u_bl*B*l/(l+B+.001);}float l2=clamp(l+dl,0.,1.),r=l2/max(l,.01),k=.7*(1.-smoothstep(.35,.55,l));c=vec3(l2)+(c-vec3(l))*clamp(1.+(r-1.)*k,.5,3.2);}
 {float dh=u_hi*.3*smoothstep(.3,.95,l)+u_wh*.2*smoothstep(.65,1.,l);float l2=clamp(l+dh,0.,1.);if(dh<0.)c*=l2/max(l,.001);else c+=dh*(1.-.5*(1.-l))*c/max(l,.05);}
 c=(c-.5)*(1.+u_con*.8)+.5;
 l=L(c);float mx=max(c.r,max(c.g,c.b)),mn=min(c.r,min(c.g,c.b));
