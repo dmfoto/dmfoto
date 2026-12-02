@@ -48,9 +48,9 @@ r.bad=r.bad.filter(b=>nz(b).replace(/[^a-z]/g,'').length>3&&!/^(com|e|a|o|de|da|
 {const c0=cmdEdits;cmdEdits=function(txt,keep){const t=nz(txt||''),s=$('#cmS');
 if(/\b(todas|todos)\b.{0,20}\b(fotos?|imagens?)\b|\bem todas\b|\bnivel\w*|\biguala\w*|\bpadroniz\w*|\buniformiz\w*/.test(t))s.value='all';
 else if(/\b(nessa|nesta|essa|esta)\s+foto\b/.test(t))s.value='cur';
-// nivelar várias fotos: alvo = brilho típico do próprio lote (entre 0,42 e 0,60), e cada foto é calculada separadamente
+// nivelar: cada foto é medida já com os ajustes dela e levada ao mesmo brilho do assunto (auto-inteligente.js)
 window.__expTarget=null;const ix=s.value=='all'?vis().map(x=>x[1]):s.value=='sel'&&sl.size?[...sl]:[];
-if(ix.length>1&&/exposicao automatica/.test(prep(txt))){const md=ix.map(i=>{const st=stats(P[i]);return st?st.med:null}).filter(v=>v!=null).sort((a,b)=>a-b);if(md.length)window.__expTarget=Math.min(.6,Math.max(.42,md[md.length>>1]))}
+if(ix.length>1&&/exposicao automatica/.test(prep(txt))&&window.autoMeas){const md=ix.map(i=>{try{const m=autoMeas(P[i]);return m?m.key:null}catch(_){return null}}).filter(v=>v!=null).sort((a,b)=>a-b);if(md.length)window.__expTarget=Math.min(.6,Math.max(.42,md[md.length>>1]))}
 let r;try{r=c0.apply(this,arguments)}finally{window.__expTarget=null}
 // nitidez e redução de ruído não ficam abaixo de zero
 P.forEach(p=>{if(p&&p.s){if(p.s.sharp<0)p.s.sharp=0;if(p.s.nr<0)p.s.nr=0}});if(cur>=0){sync();draw()}return r}}

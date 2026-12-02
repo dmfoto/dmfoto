@@ -20,6 +20,7 @@ Nenhuma foto sai do computador da pessoa.
 | `js/recursos/desfocadas-revisao.js` | Revisão das desfocadas (manter ou apagar). |
 | `js/recursos/desfocadas-busca.js` | Busca de desfocadas pelo rosto (usa `vendor/face-api.js` e `models/`). |
 | `js/recursos/tour.js` | Tour da primeira vez. |
+| `js/recursos/auto-inteligente.js` | Automático e nivelar exposição: edita, mede a foto já editada e corrige até ficar no ponto. |
 | `js/recursos/arquivos.js` | Importar pela janela do computador: a foto fica no lugar original, o programa guarda só o endereço. |
 | `vendor/`, `models/` | Detector de rostos (face-api, licença MIT). |
 | `sw.js` | Faz o programa funcionar sem internet e se atualizar sozinho. **Ao publicar uma versão nova, troque o `V` no começo.** |
